@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop premium beauty and cosmetics in Morocco at moncefpro. Discover hair protein treatments, skincare, makeup, and professional salon essentials with trusted quality.">
+    <link rel="icon" href="Ecommerce Website/img/icon.webp">
+    <title>Beauty & Cosmetics Products - moncefpro Morocco</title>
+    <link rel="canonical" href="https://moncefpro.ma/products.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/style.css?v=51.0">
+    <link rel="stylesheet" href="css/perf-boost.css?v=1.0">
+    <link rel="stylesheet" href="css/desktop-optimization.css?v=7.0">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="css/mobile-swiper.css?v=7.0">
+    <link rel="stylesheet" href="css/products-category-nav.css?v=8.0">
+    <!-- PRODUCTS PAGE REDESIGN -->
+    <link rel="stylesheet" href="css/products-page-redesign.css?v=10.2">
+    <link rel="stylesheet" href="css/product-cards.css?v=1.2">
+    <link rel="stylesheet" href="css/product-image-light-bg.css?v=1.0">
+    <link rel="stylesheet" href="css/site-i18n-rtl.css?v=1.1">
+
+    <script defer src="js/products-redesign.js?v=7.0"></script>
+    <link rel="stylesheet" href="css/mobile-header-fix.css?v=7.0">
+    <link rel="stylesheet" href="css/responsiveness-global.css?v=4.0">
+
+
+
+
+    <script defer src="js/security-config.js?v=7.0"></script>
+    <script defer src="js/security-engine.js?v=7.0"></script>
+    <script defer src="js/cart-manager.js?v=7.0"></script>
+    <script defer src="js/form-handler.js?v=7.0"></script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js?v=7.0" defer></script>
+    <script src="js/auth.js?v=7.0" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" data-defer />
+    <link rel="stylesheet" href="css/mobile-menu.css?v=1.0">
+
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "moncefpro",
+        "description": "Premium Beauty & Cosmetics Store",
+        "url": "https://moncefpro.ma",
+        "logo": "https://moncefpro.ma/Ecommerce%20Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r%20(1).png",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "availableLanguage": ["English", "Arabic"]
+        },
+        "sameAs": [
+            "https://web.facebook.com/profile.php?id=100076101701065&locale=fr_FR",
+            "https://www.instagram.com/moncef_brasil_pro/"
+        ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "moncefpro",
+        "url": "https://moncefpro.ma",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://moncefpro.ma/products.html?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+
+    <link rel="stylesheet" href="css/header-clean.css?v=5.6">
+    <script src="js/optimization.js?v=10.0"></script>
+</head>
+
+<body class="products-page">
+
+    <!-- CART SIDEBAR -->
+    <div class="cart">
+        <div class="top_cart">
+            <h3>cart items: <span class="count_items_cart">0</span></h3>
+            <span onclick="open_close_cart()" class="close_cart"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div class="items_in_cart" id="cart_items"></div>
+
+        <div class="bottom_cart">
+            <div class="total">
+                <p>subtotal</p>
+                <p class="price_cart_total">0 DH</p>
+            </div>
+            <div class="button_cart">
+                <a href="checkout.html" class="button_cart btn">checkout</a>
+                <span onclick="open_close_cart()" class="btn_cart trans_bg btn">shop more</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITES SIDEBAR -->
+    <div class="favorites">
+        <div class="top_favorites">
+            <h3>favorite items: <span class="count_favorites_sidebar">0</span></h3>
+            <span onclick="open_close_favorites()" class="close_favorites"><i class="fa-solid fa-xmark"></i></span>
+        </div> 
+
+        <div class="items_in_favorites" id="favorites_items">
+            <!-- Favorites items will be displayed here -->
+        </div>
+
+        <div class="bottom_favorites">
+            <div class="button_favorites">
+                <a href="products.html" class="btn_favorites btn">view all favorites</a>
+                <span class="btn_favorites trans_bg btn"><a href="products.html">continue shopping</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="global-header"></div>
+
+    <!-- PRODUCTS CATEGORY NAVIGATION (Swiper) - Hidden per user request -->
+    <!-- 
+    <div class="products_category_nav">
+        <div class="container">
+            <div class="products_cat_header">
+                <h3><i class="fas fa-layer-group"></i> Shop by Category</h3>
+            </div>
+        </div>
+    </div>
+    -->
+    
+    <div class="category_spacer"></div>
+
+    <!-- PERSISTENT CATEGORY LINE -->
+    <div class="products_cat_container">
+        <div class="container">
+            <div class="products_cat_grid" id="topCategorySwiper">
+                <button class="products_cat_btn active" onclick="filterByCategory('all'); showMainCategories(); return false;">
+                    <span>All</span>
+                </button>
+                <button class="products_cat_btn" onclick="showSubCategories('Hair Care'); return false;">
+                    <span>Hair Care</span>
+                </button>
+                <button class="products_cat_btn" onclick="showSubCategories('Skin Care'); return false;">
+                    <span>Skin Care</span>
+                </button>
+                <button class="products_cat_btn" onclick="showSubCategories('Makeup'); return false;">
+                    <span>Makeup</span>
+                </button>
+                <button class="products_cat_btn" onclick="showSubCategories('Barber & Grooming'); return false;">
+                    <span>Barber</span>
+                </button>
+                <button class="products_cat_btn" onclick="showSubCategories('Body Care'); return false;">
+                    <span>Body Care</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PREMIUM TITLE SECTION -->
+    <section class="products_title_section">
+        <div class="products_title_container">
+            <h1 class="main_page_title" data-i18n="products.allProducts">Tous les produits</h1>
+            
+            <!-- Breadcrumb left-aligned below title -->
+            <div class="breadcrumb_wrapper">
+                <div class="breadcrumb" id="productsBreadcrumb">
+                    <a href="index.html" data-i18n="products.home">Accueil</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <a href="products.html" data-i18n="products.pageTitle">Produits</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span id="currentCategoryBreadcrumb" data-i18n="products.allProducts">Tous les produits</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS PAGE CONTENT - REDESIGNED -->
+    <div class="products_page_container" style="display: block !important;">
+        <div class="products_layout">
+            
+            <!-- SIDEBAR FILTERS -->
+            <aside class="products_sidebar">
+                <div class="sidebar_header">
+                    <h3><i class="fas fa-filter"></i> <span data-i18n="products.filters">Filtres</span></h3>
+                    <button class="btn_clear_filters" onclick="clearAllFilters()">
+                        <i class="fas fa-times"></i> <span data-i18n="products.clear">Effacer</span>
+                    </button>
+                </div>
+
+                <!-- Categories Filter -->
+                <div class="filter_section">
+                    <h4 data-i18n="products.categories">Catégories</h4>
+                    <ul class="category_list" id="sidebarCategories">
+                        <!-- Dynamic categories loaded by JS -->
+                    </ul>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="filter_section">
+                    <h4 data-i18n="products.priceRange">Fourchette de prix</h4>
+                    <div class="price_range_container">
+                        <input type="range" class="price_slider" id="priceRange" 
+                               min="0" max="5000" value="5000" step="50">
+                        <div class="price_values">
+                            <span>DH 0</span>
+                            <span id="maxPriceDisplay">DH 5000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter_section">
+                    <h4 data-i18n="products.rating">Note</h4>
+                    <div class="rating_filter">
+                        <label class="rating_option">
+                            <input type="checkbox" name="rating" value="5">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                            <span class="count">(120)</span>
+                        </label>
+                        <label class="rating_option">
+                            <input type="checkbox" name="rating" value="4">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+                            <span class="count">(45)</span>
+                        </label>
+                        <label class="rating_option">
+                            <input type="checkbox" name="rating" value="3">
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
+                            <span class="count">(12)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Filter By -->
+                <div class="filter_section">
+                    <h4 data-i18n="products.filterBy">Filtrer par</h4>
+                    <div class="checkbox_filter">
+                        <label class="checkbox_option">
+                            <input type="checkbox" id="filter_sale">
+                            <span data-i18n="products.onSale">En promotion</span>
+                            <span class="count">(24)</span>
+                        </label>
+                        <label class="checkbox_option">
+                            <input type="checkbox" id="filter_new">
+                            <span data-i18n="products.newArrivals">Nouveautés</span>
+                            <span class="count">(18)</span>
+                        </label>
+                        <label class="checkbox_option">
+                            <input type="checkbox" id="filter_instock" checked>
+                            <span data-i18n="products.inStock">En stock uniquement</span>
+                            <span class="count">(96)</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="products_main">
+                
+                <!-- TOP BAR -->
+                <div class="products_topbar">
+                    <div class="topbar_left">
+                        <div class="results_count">
+                            <span data-i18n="products.showing">Affichage</span>
+                            <strong id="resultsStart">1</strong>-<strong id="resultsEnd">12</strong>
+                            <span data-i18n="products.of">sur</span>
+                            <strong id="resultsTotal">0</strong>
+                            <span data-i18n="products.results">résultats</span>
+                        </div>
+                    </div>
+                    
+                    <div class="topbar_right">
+                        <!-- View Toggle -->
+                        <div class="view_toggle">
+                            <button class="active" id="gridViewBtn" onclick="switchView('grid')" title="Grid View">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="listViewBtn" onclick="switchView('list')" title="List View">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+
+                        <!-- Sort Dropdown -->
+                        <div class="sort_dropdown">
+                            <select id="sortSelect" onchange="sortProducts(this.value)">
+                                <option value="default" data-i18n="products.sortLatest">Plus récents</option>
+                                <option value="price_low" data-i18n="products.sortPriceLow">Prix : croissant</option>
+                                <option value="price_high" data-i18n="products.sortPriceHigh">Prix : décroissant</option>
+                                <option value="name_az" data-i18n="products.sortNameAz">Nom : A-Z</option>
+                                <option value="name_za" data-i18n="products.sortNameZa">Nom : Z-A</option>
+                                <option value="popular" data-i18n="products.sortPopular">Plus populaires</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS GRID -->
+                <div class="products_grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                    <div class="products_loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="pagination" id="paginationContainer">
+                    <!-- Pagination will be dynamically generated -->
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Mobile Filter Button -->
+    <button class="btn_mobile_filter" onclick="toggleMobileSidebar()" style="display: none;">
+        <i class="fas fa-filter"></i> <span data-i18n="products.mobileFilters">Filtres</span>
+    </button>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar_overlay" onclick="toggleMobileSidebar()"></div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="big_row">
+                <img fetchpriority="high" class="logo_footer" src="Ecommerce Website/img/Design sans titre (5).webp"
+                    alt="moncefpro Footer Logo" >
+                <p>Premium beauty and cosmetics destinations. Authenticity guaranteed.</p>
+                <div class="icons_footer">
+                    <a href="https://web.facebook.com/profile.php?id=100076101701065&amp;locale=fr_FR" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/moncef_brasil_pro/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/212645520062" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <h4>Find it Fast</h4>
+
+                <div class="links">
+
+
+                    <a href="#" onclick="filterByCategory('Hair Care'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Hair care</a>
+                    <a href="#" onclick="filterByCategory('Makeup'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Make up</a>
+                    <a href="#" onclick="filterByCategory('Skin Care'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Care skin</a>
+                    <a href="#" onclick="filterByCategory('Nails'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Nails</a>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Quick Links</h4>
+                <div class="links">
+                    <a href="login.html"><i class="fa-solid fa-caret-right"></i>Your Account</a>
+                    <a href="returns.html"><i class="fa-solid fa-caret-right"></i>Returns & Exchange</a>
+                    <a href="shipping.html"><i class="fa-solid fa-caret-right"></i>Shipping & Delivery</a>
+                    <a href="track-order.html"><i class="fa-solid fa-caret-right"></i>Track Order</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Customer Service</h4>
+                <div class="links">
+                    <a href="shipping.html"><i class="fa-solid fa-caret-right"></i>Shipping Info</a>
+                    <a href="returns.html"><i class="fa-solid fa-caret-right"></i>Returns</a>
+                    <a href="track-order.html"><i class="fa-solid fa-caret-right"></i>Track Order</a>
+                    <a href="faqs.html"><i class="fa-solid fa-caret-right"></i>FAQs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom_footer">
+            <div class="container">
+                <p>&copy; <span>MONCEFPRO. All Rights Reserved</span></p>
+                <div class="payment_img">
+                    <img src="Ecommerce Website/img/payment_method.webp" alt="Secure payment methods available at moncefpro" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script defer src="js/site-i18n.js?v=1.3"></script>
+    <script defer src="js/store-features.js?v=1.0"></script>
+
+    <script defer src="js/favorites-manager.js?v=7.0"></script>
+    <script defer src="js/product.js?v=7.0"></script>
+
+    <script defer src="js/main.js?v=8.0"></script>
+    <script defer src="js/mobile-menu.js?v=1.1"></script>
+
+    <!-- Unified Mobile Menu structure appended at end of document -->
+    <div id="mobile-offcanvas-backdrop"></div>
+    <nav id="mobile-offcanvas-menu">
+        <div class="offcanvas-header">
+            <button id="mobile-offcanvas-close" aria-label="Close Mobile Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img src="Ecommerce Website/logo.png" alt="moncefpro" class="offcanvas-logo" loading="lazy" decoding="async">
+            <span class="offcanvas-title">MONCEFPRO</span>
+        </div>
+        
+        <ul class="offcanvas-nav-list">
+            <li class="active"><a href="index.html">Home</a></li>
+            <li class="has_dropdown">
+                <a href="products.html">Products <i class="fa-solid fa-chevron-down dropdown_icon"></i></a>
+                <div class="offcanvas-dropdown-menu">
+                    <a href="products.html?category=Hair%20Care"><i class="fas fa-pump-soap"></i> Hair Care</a>
+                    <a href="products.html?category=Skin%20Care"><i class="fas fa-spa"></i> Skin Care</a>
+                    <a href="products.html?category=Makeup"><i class="fas fa-brush"></i> Makeup</a>
+                    <a href="products.html?category=Barber%20%26%20Grooming"><i class="fas fa-cut"></i> Barber & Grooming</a>
+                    <a href="products.html?category=Body%20Care"><i class="fas fa-seedling"></i> Body Care</a>
+                    <a href="products.html?category=Accessories"><i class="fas fa-gem"></i> Accessories</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script defer src="js/header-scroll.js?v=50.1"></script>
+    
+    <!-- Search Event Listeners -->
+    <script defer src="js/search-listeners.js?v=7.0"></script>
+
+
+    <!-- Admin Floating Action Button -->
+    <script defer src="js/admin-fab.js?v=7.1"></script>
+
+    <script defer src="js/header-component.js?v=4.6"></script>
+</body>
+
+</html>

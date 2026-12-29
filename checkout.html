@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Securely checkout your luxury beauty products at moncefpro. We offer fast shipping across Morocco and safe payment options.">
+    <meta name="keywords" content="checkout moncefpro, beauty products morocco, luxury cosmetics purchase">
+    <link rel="icon" href="Ecommerce Website/img/icon.webp">
+    <title>Checkout - moncefpro | Secure Luxury Beauty Purchase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="css/style.css?v=51.0">
+    <link rel="stylesheet" href="css/perf-boost.css?v=1.0">
+    <script src="js/optimization.js?v=10.0"></script>
+    <link rel="stylesheet" href="css/product-image-light-bg.css?v=1.0">
+    <link rel="stylesheet" href="css/site-i18n-rtl.css?v=1.1">
+    <link rel="stylesheet" href="css/responsiveness-global.css?v=4.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        crossorigin="anonymous" data-defer />
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "moncefpro",
+        "description": "Premium Beauty & Cosmetics Store",
+        "url": "https://moncefpro.ma",
+        "logo": "https://moncefpro.ma/Ecommerce%20Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r%20(1).png",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "availableLanguage": ["English", "Arabic"]
+        },
+        "sameAs": [
+            "https://web.facebook.com/profile.php?id=100076101701065&locale=fr_FR",
+            "https://www.instagram.com/moncef_brasil_pro/"
+        ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "moncefpro",
+        "url": "https://moncefpro.ma",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://moncefpro.ma/products.html?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="css/style.css?v=51.0" as="style">
+    <link rel="preload" href="css/homepage.css?v1.0" as="style">
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        as="style">
+
+
+    <link rel="stylesheet" href="css/mobile-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/header-clean.css?v=4.9">
+</head>
+
+<body>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart">
+        <div class="top_cart">
+            <h3>Cart Items: <span class="count_items_cart">0</span></h3>
+            <span onclick="open_close_cart()" class="close_cart"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="items_in_cart" id="cart_items"></div>
+        <div class="bottom_cart">
+            <div class="total">
+                <p>Subtotal</p>
+                <p class="price_cart_total">0 DH</p>
+            </div>
+            <div class="button_cart">
+                <a href="checkout.html" class="button_cart btn">Checkout</a>
+                <span onclick="open_close_cart()" class="btn_cart trans_bg btn">Continue Shopping</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITES SIDEBAR -->
+    <div class="favorites">
+        <div class="top_favorites">
+            <h3>favorite items: <span class="count_favorites_sidebar">0</span></h3>
+            <span onclick="open_close_favorites()" class="close_favorites"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="items_in_favorites" id="favorites_items"></div>
+        <div class="bottom_favorites">
+            <div class="button_favorites">
+                <a href="products.html" class="btn_favorites btn">view all favorites</a>
+                <span class="btn_favorites trans_bg btn"><a href="products.html">continue shopping</a></span>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Header Component -->
+    <div id="global-header"></div>
+
+    <!-- CHECKOUT SECTION -->
+    <section class="checkout">
+        <form id="form_contact">
+            <input type="hidden" name="items" id="items">
+            <input type="hidden" name="total_price" id="total_price">
+            <input type="hidden" name="count_items" id="count_items">
+
+            <div class="container">
+                <!-- Order Summary -->
+                <div class="ordersummary">
+                    <h1 data-i18n="checkout.summary">Récapitulatif</h1>
+
+                    <div class="items" id="checkout_items">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <div class="bottom_summary">
+                        <div class="shop_table">
+                            <p data-i18n="cart.subtotal">Sous-total</p>
+                            <span class="subTotal_checkout">0 DH</span>
+                        </div>
+
+                        <div class="shop_table">
+                            <p data-i18n="checkout.shipping">Livraison</p>
+                            <span class="shipping_checkout">30 DH</span>
+                        </div>
+
+                        <div class="shop_table">
+                            <p data-i18n="checkout.total">Total</p>
+                            <span class="total_checkout">0 DH</span>
+                        </div>
+
+                        <div class="button_div checkout-submit-sidebar">
+                            <button type="submit" class="btn_submit_order" data-i18n="checkout.placeOrder">Passer la commande</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Information -->
+                <div class="input_info">
+                    <div class="adresse">
+                        <h2 data-i18n="checkout.delivery">Informations de livraison</h2>
+
+                        <div class="inputs">
+                            <label for="name" data-i18n="checkout.fullName">Nom complet</label>
+                            <input type="text" data-i18n-placeholder="checkout.phName" placeholder="Votre nom complet" name="name" required>
+
+                            <label for="phone" data-i18n="checkout.phone">Téléphone</label>
+                            <input type="tel" data-i18n-placeholder="checkout.phPhone" placeholder="Votre numéro" name="phone" required>
+
+                            <label for="email" data-i18n="checkout.email">E-mail</label>
+                            <input type="email" data-i18n-placeholder="checkout.phEmail" placeholder="E-mail (optionnel)" name="email">
+
+                            <label for="ville" data-i18n="checkout.city">Ville</label>
+                            <div class="city-picker" id="cityPicker">
+                                <input type="hidden" name="ville_canonical" id="ville_canonical" value="">
+                                <input type="text" id="ville" name="ville" class="city-picker-input"
+                                    data-i18n-placeholder="checkout.phCity"
+                                    placeholder="Rechercher ou saisir votre ville..."
+                                    autocomplete="off" spellcheck="false" dir="auto" lang="ar" required>
+                                <i class="fa-solid fa-magnifying-glass city-picker-icon" aria-hidden="true"></i>
+                                <div class="city-picker-dropdown" id="cityPickerDropdown" hidden></div>
+                            </div>
+                            <p class="city-picker-hint" data-i18n="checkout.cityHint">
+                                Si vous ne trouvez pas votre ville, choisissez la ville ou le village le plus proche, puis précisez votre quartier et adresse exacte dans le champ « Adresse complète ».
+                            </p>
+                            <span class="city-picker-status" id="cityPickerStatus" aria-live="polite"></span>
+
+                            <label for="adresse" data-i18n="checkout.address">Adresse complète</label>
+                            <input type="text" data-i18n-placeholder="checkout.phAddress" placeholder="Votre adresse" name="adresse" required>
+                        </div>
+                    </div>
+
+                    <div class="coupon">
+                        <h2>Discount Code</h2>
+                        <div class="inputs">
+                            <label for="coupon_code">Coupon Code (Optional)</label>
+                            <input type="text" placeholder="Enter discount code" name="coupon_code" id="coupon_code">
+                        </div>
+                        <div class="btn_coupon">
+                            <button type="button" onclick="applyCoupon()">Apply Code</button>
+                        </div>
+                    </div>
+
+                    <div class="checkout-submit-panel">
+                        <p class="checkout-submit-hint" data-i18n="checkout.confirmHint">
+                            Après avoir rempli vos informations, confirmez votre commande ici :
+                        </p>
+                        <div class="checkout-submit-total">
+                            <span data-i18n="checkout.total">Total</span>
+                            <strong class="total_checkout">0 DH</strong>
+                        </div>
+                        <button type="submit" class="btn_submit_order btn_submit_order--main" data-i18n="checkout.placeOrder">
+                            Passer la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="big_row">
+                <img fetchpriority="high" class="logo_footer" src="Ecommerce Website/img/Design sans titre (5).webp"
+                    alt="Product Image" >
+                <p>moncefpro - Best Beauty & Care Products</p>
+                <div class="icons_footer">
+                    <a href="https://web.facebook.com/profile.php?id=100076101701065&amp;locale=fr_FR" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/moncef_brasil_pro/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/212645520062" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Quick Links</h4>
+                <div class="links">
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Home</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Products</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>About Us</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Services</h4>
+                <div class="links">
+                    <div class="payment_img">
+                        <img src="Ecommerce Website/img/payment_method.webp" alt="Payment Methods" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading & Success -->
+    <div id="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <div id="success-popup">✅ Order submitted successfully!</div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js?v=7.0" defer></script>
+    <script src="js/auth.js?v=7.0" defer></script>
+
+    <!-- Scripts -->
+    <script defer src="js/favorites-manager.js?v=7.0"></script>
+    <script defer src="js/main.js?v=7.0"></script>
+    <script defer src="js/store-features.js?v=1.0"></script>
+    <script defer src="js/notification-config.js?v=1.0"></script>
+    <script defer src="js/order-notifications.js?v=3.0"></script>
+    <script defer src="js/checkout_manager.js?v=7.2"></script>
+    <script defer src="js/checkout-cities.js?v=2.1"></script>
+    <script defer src="js/submit_checkout.js?v=7.5"></script>
+
+    <!-- ScrollReveal Animation Library -->
+    <script defer src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script defer src="js/scrollreveal-init.js?v1.0"></script>
+
+    <script defer src="js/mobile-menu.js?v=1.0"></script>
+
+    <!-- Unified Mobile Menu structure appended at end of document -->
+    <div id="mobile-offcanvas-backdrop"></div>
+    <nav id="mobile-offcanvas-menu">
+        <div class="offcanvas-header">
+            <button id="mobile-offcanvas-close" aria-label="Close Mobile Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img src="Ecommerce Website/logo.png" alt="moncefpro" class="offcanvas-logo" loading="lazy" decoding="async">
+            <span class="offcanvas-title">MONCEFPRO</span>
+        </div>
+        
+        <ul class="offcanvas-nav-list">
+            <li class="active"><a href="index.html">Home</a></li>
+            <li class="has_dropdown">
+                <a href="products.html">Products <i class="fa-solid fa-chevron-down dropdown_icon"></i></a>
+                <div class="offcanvas-dropdown-menu">
+                    <a href="products.html?category=Hair%20Care"><i class="fas fa-pump-soap"></i> Hair Care</a>
+                    <a href="products.html?category=Skin%20Care"><i class="fas fa-spa"></i> Skin Care</a>
+                    <a href="products.html?category=Makeup"><i class="fas fa-brush"></i> Makeup</a>
+                    <a href="products.html?category=Barber%20%26%20Grooming"><i class="fas fa-cut"></i> Barber & Grooming</a>
+                    <a href="products.html?category=Body%20Care"><i class="fas fa-seedling"></i> Body Care</a>
+                    <a href="products.html?category=Accessories"><i class="fas fa-gem"></i> Accessories</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+    <script defer src="js/site-i18n.js?v=1.5"></script>
+    <script defer src="js/header-component.js?v=4.5"></script>
+</body>
+
+</html>

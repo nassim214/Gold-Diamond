@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Diagnosis Tool</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f4f4f4; }
+        .error { color: red; font-weight: bold; }
+        .success { color: green; }
+        .warning { color: orange; font-weight: bold; }
+        img { max-width: 100px; max-height: 100px; object-fit: cover; }
+    </style>
+    <link rel="stylesheet" href="css/header-clean.css?v=4.9">
+</head>
+<body>
+    <h1>Product Image Diagnosis</h1>
+    <p>Loading products...</p>
+    <div id="status"></div>
+    <table id="results">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Image URL</th>
+                <th>Status</th>
+                <th>Preview</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script>
+        async function checkImages() {
+            const statusDiv = document.getElementById('status');
+            const tbody = document.querySelector('#results tbody');
+            
+            try {
+                if (!window.supabaseClient && window.supabase) window.supabaseClient = window.supabase;
+                
+                // Initialize if needed (copied from other files for safety)
+                if (!window.supabaseClient) {
+                     const SUPABASE_URL = 'https://dvmccbedxmjfqlltgfvf.supabase.co';
+                     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2bWNjYmVkeG1qZnFsbHRnZnZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MzYwMzIsImV4cCI6MjA4MDAxMjAzMn0.NoeG-5W_R68DZjaG1nU8ahZ8Bmg3roEAIsLzDmKsXKs';
+                     window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                }
+
+                const { data: products, error } = await window.supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('id');
+
+                if (error) throw error;
+
+                statusDiv.textContent = `Found ${products.length} products. Checking images...`;
+
+                let brokenCount = 0;
+
+                products.forEach(p => {
+                    const row = document.createElement('tr');
+                    const imgUrl = p.img || '';
+                    let status = '<span class="success">OK (Remote)</span>';
+                    let isBroken = false;
+
+                    // Check for local paths
+                    if (imgUrl.match(/^[a-zA-Z]:\\/) || imgUrl.startsWith('file:') || imgUrl.startsWith('blob:')) {
+                        status = '<span class="error">BROKEN (Local Path)</span>';
+                        isBroken = true;
+                    } else if (imgUrl.includes('localhost') || imgUrl.includes('127.0.0.1')) {
+                         status = '<span class="warning">WARNING (Localhost)</span>';
+                         isBroken = true;
+                    } else if (!imgUrl) {
+                        status = '<span class="error">MISSING</span>';
+                        isBroken = true;
+                    }
+
+                    if (isBroken) brokenCount++;
+
+                    row.innerHTML = `
+                        <td>${p.id}</td>
+                        <td>${p.name}</td>
+                        <td style="word-break: break-all; font-size: 12px;">${imgUrl}</td>
+                        <td>${status}</td>
+                        <td>${imgUrl ? `<img src="${imgUrl}" onerror="this.src='Ecommerce Website/img/icon.webp'; this.style.border='2px solid red'">` : 'No Image'}</td>
+                    `;
+                    
+                    if (isBroken) {
+                        row.style.backgroundColor = '#fff0f0';
+                    }
+                    
+                    tbody.appendChild(row);
+                });
+                
+                statusDiv.innerHTML = `<strong>Scan Complete.</strong> Found ${brokenCount} potentially broken images.<br>
+                <a href="admin-products.html" target="_blank" style="display:inline-block; margin-top:10px; padding:10px 20px; background:#d4a574; color:white; text-decoration:none; border-radius:5px;">Go to Admin to Fix</a>`;
+
+            } catch (err) {
+                statusDiv.textContent = 'Error: ' + err.message;
+                console.error(err);
+            }
+        }
+
+        // Wait for Supabase to load
+        setTimeout(checkImages, 1000);
+    </script>
+    <script src="js/header-component.js?v=4.1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

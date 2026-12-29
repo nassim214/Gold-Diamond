@@ -1,0 +1,1926 @@
+[
+  {
+    "id": 1,
+    "name": "Cire coiffante Barbero 120 ml",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_1_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_1_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Barber Tools"
+    ],
+    "description": "Tenue Classique & Brillance pour Coiffures Masculines",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Cire",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 2,
+    "name": "Soin de Protection Capillaire Gold Diamond à la Fraise 1L",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_2_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_2_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Brillance et protection pour cheveux blonds ou argentés",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Soin",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 3,
+    "name": "Nish Man Cire coiffante Spider S1 – Black Widow 150 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_3_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_3_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Fixation forte et texture flexible sans résidu",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Nish",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 4,
+    "name": "Oxiprime Emmerald Thérapie Protéinée 1 L",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_4_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_4_1.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Beauty Accessories",
+      "Organic & Natural"
+    ],
+    "description": "Soin capillaire profond brésilien aux huiles d'Amazonie et au collagène",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Oxiprime",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 5,
+    "name": "Oxiprime Bio Therapy Brushing 1L – Traitement Avancé de Soins Capillaires",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_5_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_5_1.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Tools",
+      "Beauty Accessories",
+      "Organic & Natural"
+    ],
+    "description": "Traitement Avancé de Soins Capillaires",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Oxiprime",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 6,
+    "name": "DLAVU Açaï + Bacaba-Açu Protéine Organique Lissage 1 L",
+    "price": 650.0,
+    "old_price": 900.0,
+    "img": "Ecommerce Website/img/product/restored_6_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_6_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Soin reconstructeur capillaire amazonien",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "DLAVU",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 7,
+    "name": "Gold Diamond Après-Soin Caviar – Shampooing 500ml + Masque 300g",
+    "price": 700.0,
+    "old_price": "",
+    "img": "https://becool.ma/wp-content/uploads/2025/05/IMG_1877-600x673.jpg",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/05/IMG_1877-600x673.jpg",
+      "https://becool.ma/wp-content/uploads/2025/05/1000110436.jpg",
+      "https://becool.ma/wp-content/uploads/2025/05/1000106360-600x595.jpg"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Soins Capillaires Nourrissants Après-Traitement",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gold",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 8,
+    "name": "DLAVU Protéine Nourrissante Macadamia + Coco Babaçu 1L",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_8_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_8_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Traitement capillaire au Protéine Nourrissante | Réparation en profondeur, Lissage et Brillance",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "DLAVU",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 9,
+    "name": "Pâte coiffante – BARBERO 120 mL",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_9_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_9_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Barber Tools",
+      "Organic & Natural"
+    ],
+    "description": "Tenue Forte & Brillance Naturelle | Tous Types de Cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Pâte",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 10,
+    "name": "Soin Lissant Brésilien Gold Diamond – Cheveux Raides – 1L",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_10_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_10_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "UVA & Açaí 1L | Soin Lissant Professionnel pour Cheveux Colorés et Blonds",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Soin",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 11,
+    "name": "Gold Diamond Filler System Caviar Masque Réparateur Intensif pour Cheveux 1L",
+    "price": 700.0,
+    "old_price": "",
+    "img": "https://becool.ma/wp-content/uploads/2025/04/IMG_1890-600x605.jpg",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/04/IMG_1890-600x605.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0036-600x1067.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0023-1-600x675.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0054-600x338.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0026-600x1015.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0025-600x1015.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0024-600x1009.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0022.jpg",
+      "https://becool.ma/wp-content/uploads/2025/04/IMG-20250409-WA0033-600x1301.jpg"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Masque Réparateur Intensif pour Cheveux 1L | Caviar & Protéine de Soja pour Cheveux Blonds et Argentés",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gold",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 12,
+    "name": "Soin Lissant Brésilien Gold Diamond – Cheveux Raides – 1L",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_12_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_12_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "Myrtille et Baie Noire1L | Soin Professionnel de Lissage pour Cheveux Colorés et Blonds",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Soin",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 13,
+    "name": "Nish Man Cire Coiffante Spider S4 – Ultra Fixation 150 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_13_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_13_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Cire à Base d'Eau pour des Coiffures Audacieuses et Longue Durée",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Nish",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 14,
+    "name": "Cire coiffante RedOne Noire 150 ml",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_14_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_14_1.webp",
+      "Ecommerce Website/img/product/restored_14_2.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Tenue extra forte & brillance | Parfum cerise | Sans parabènes | Coiffage à base d’eau pour tous types de cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Cire",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 15,
+    "name": "Nish Man  Cire de coiffage Spider S6 – Force de Gorille 150ml",
+    "price": 89.0,
+    "old_price": 110.0,
+    "img": "Ecommerce Website/img/product/restored_15_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_15_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Force de Gorille, Flexibilité de Toile d'Araignée 150ml | Cire à base d'eau pour une tenue audacieuse toute la journée",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Nish",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 16,
+    "name": "Gold Diamond Coffret Soin Après-Lissage à la Fraise",
+    "price": 650.0,
+    "old_price": 900.0,
+    "img": "https://becool.ma/wp-content/uploads/2025/05/IMG_1876-600x659.jpg",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/05/IMG_1876-600x659.jpg"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories",
+      "Top 10 Offers"
+    ],
+    "description": "Shampoing 500 ml + Masque Capillaire 300 g | Soin Réparateur à la Fraise",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gold",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 17,
+    "name": "Nish Man Cire coiffante Spider S2 – Tarantula 150 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_17_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_17_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Cire capillaire forte tenue à base d'eau pour cheveux épais et bouclés",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Nish",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 18,
+    "name": "Gold Diamond Set de Traitement Après-Soin aux Fruits Tropicaux et Noix de Coco",
+    "price": 800.0,
+    "old_price": "",
+    "img": "https://becool.ma/wp-content/uploads/2025/05/IMG_1878-600x669.jpg",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/05/IMG_1878-600x669.jpg"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "Shampoing 500ml + Masque 300g | Réparation Profonde & Contrôle des Frisottis",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gold",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 19,
+    "name": "Gold Diamond Ensemble Traitement Blue & Black Berry",
+    "price": 143.0,
+    "old_price": 180.0,
+    "img": "https://becool.ma/wp-content/uploads/2025/05/IMG_1879-600x661.jpg",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/05/IMG_1879-600x661.jpg",
+      "https://becool.ma/wp-content/uploads/2025/05/IMG_1917-600x746.jpeg"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Shampoing 500 ml + Masque 300 g | Réparation capillaire antioxydante",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gold",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 20,
+    "name": "Cire coiffante RedOne Bright Aqua 150 ml",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_20_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_20_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Tenue extra forte & brillance | Sans parabènes | Pour tous types de cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Cire",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 21,
+    "name": "Cire-Gel RedOne Orange Aqua 150 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_21_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_21_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Tenue extra forte & brillance | Sans parabènes | Parfum orange | Pour tous types de cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Cire-Gel",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 22,
+    "name": "Duo Shampooing Protéiné Bianna 500 ml & Crème Soin Capillaire 500 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "https://becool.ma/wp-content/uploads/2025/05/Bianna-Shampooing-et-Creme-Soin-Capillaire-Duo-Proteine-600x600.webp",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/05/Bianna-Shampooing-et-Creme-Soin-Capillaire-Duo-Proteine-600x600.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Duo Shampooing Protéiné 500 ml & Crème Soin Capillaire 500 ml",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Duo",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 23,
+    "name": "Kit Soin Capillaire Kératine Bianna – Shampooing 500ml + Masque Capillaire 500ml",
+    "price": 650.0,
+    "old_price": 900.0,
+    "img": "Ecommerce Website/img/product/restored_23_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_23_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Renforce & Renouvelle – Shampooing 500ml + Masque Capillaire 500ml",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Kit",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 24,
+    "name": "Duo Shampooing & Crème Soin au Collagène Bianna",
+    "price": 700.0,
+    "old_price": "",
+    "img": "https://becool.ma/wp-content/uploads/2025/05/1-3-1.jpg",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/05/1-3-1.jpg"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "Duo Shampooing & Crème Soin – 500 ml + 500 ml",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Duo",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 25,
+    "name": "Kit Soin Capillaire à l’Argan Bianna – Revitalise & Répare",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_25_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_25_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories",
+      "Organic & Natural"
+    ],
+    "description": "Revitalise & Répare (Shampooing 500 ml + Crème Capillaire 500 ml)",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Kit",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 26,
+    "name": "Shampooing à l’Argan Bianna – Revitalise & Répare 500 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_26_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_26_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Organic & Natural"
+    ],
+    "description": "Revitalise & Répare 500 ml",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 27,
+    "name": "Shampooing Soin Intensif au Collagène Bianna – 1000 ml",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_27_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_27_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "Rajeunit et répare les cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 28,
+    "name": "Shampooing Brésilien Hydratant au Protéine Keratine Queen – 800 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_28_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_28_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "Protéines hydratantes & kératine, sans sulfate",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 29,
+    "name": "Shampooing L’Oréal Absolut Repair Molecular 300 ml",
+    "price": 169.0,
+    "old_price": 229.0,
+    "img": "https://becool.ma/wp-content/uploads/2025/07/loreal-professionnel-paris-loreal-professionnel-absolut-repair-molecular-shampooing-becool-ma-600x600.webp",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/07/loreal-professionnel-paris-loreal-professionnel-absolut-repair-molecular-shampooing-becool-ma-600x600.webp",
+      "https://becool.ma/wp-content/uploads/2025/07/loreal-professionnel-paris-loreal-becool-ma-600x600.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Soin capillaire réparateur sans sulfate pour cheveux abîmés",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 30,
+    "name": "Shampooing L’Oréal Absolut Repair 300 ml",
+    "price": 149.0,
+    "old_price": 199.0,
+    "img": "https://becool.ma/wp-content/uploads/2025/07/l-oreal-serie-expert-absolut-repair-shampooing-300ml-becool-ma-600x776.webp",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/07/l-oreal-serie-expert-absolut-repair-shampooing-300ml-becool-ma-600x776.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Resurfaçage instantané pour cheveux secs et abîmés",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 31,
+    "name": "Shampooing L’Oréal Metal Detox 300 ml",
+    "price": 169.0,
+    "old_price": 229.0,
+    "img": "https://becool.ma/wp-content/uploads/2025/07/LOreal-Professionnel-Serie-Expert-Metal-Detox-–-Shampooing-Detoxifiant-300-ml-becool-ma-600x600.webp",
+    "images": [
+      "https://becool.ma/wp-content/uploads/2025/07/LOreal-Professionnel-Serie-Expert-Metal-Detox-–-Shampooing-Detoxifiant-300-ml-becool-ma-600x600.webp",
+      "https://becool.ma/wp-content/uploads/2025/07/LOreal-Professionnel-Serie-Expert-Metal-Detox-–-Shampooing-Detoxifiant-300-ml-becool-ma-1-600x600.webp",
+      "https://becool.ma/wp-content/uploads/2025/07/LOreal-Professionnel-Serie-Expert-Metal-Detox-–-Shampooing-Detoxifiant-300-ml-600x600.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Shampooing purifiant professionnel pour cheveux colorés et abîmés",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 32,
+    "name": "Shampooing L’Oréal Silver 300 ml",
+    "price": 149.0,
+    "old_price": 199.0,
+    "img": "Ecommerce Website/img/product/restored_32_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_32_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Shampooing violet pour cheveux gris, blancs et blonds clairs",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Shampooing",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 33,
+    "name": "Tondeuse à cheveux professionnelle sans fil Kemei KM-1949",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_33_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_33_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Rechargeable par USB",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 34,
+    "name": "Kemei KM-2299 Tondeuse Professionnelle 5W",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_34_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_34_1.webp"
+    ],
+    "categories": [
+      "Body Care"
+    ],
+    "description": "Tondeuse Précise et Durable",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Kemei",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 35,
+    "name": "Lisseur professionnel MQ Pro 480 Titanium",
+    "price": 850.0,
+    "old_price": 950.0,
+    "img": "Ecommerce Website/img/product/MQ-Pro-480-Titanium-Professional-Hair-Straightener-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/MQ-Pro-480-Titanium-Professional-Hair-Straightener-becool-maroc-600x600.webp",
+      "Ecommerce Website/img/product/MQ-Pro-480-Titanium-Professional-Hair-Straightener-600x600.webp",
+      "Ecommerce Website/img/product/MQ-Pro-480-Titanium-Professional-Hair-Straightener-1-600x600.webp",
+      "Ecommerce Website/img/product/MQ-Pro-480-Titanium-Professional-Hair-Straightener-2-600x600.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Résultats de lissage ultra-rapides et durables",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Lisseur",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 36,
+    "name": "Rasoir électrique à mouvement alternatif Kemei KM-2028",
+    "price": 240.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_36_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_36_1.webp"
+    ],
+    "categories": [
+      "Body Care"
+    ],
+    "description": "Rasoir professionnel rechargeable pour hommes à grille – 1400 mAh",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Rasoir",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 37,
+    "name": "Tondeuse à cheveux professionnelle sans fil JRL FreshFade 2020C",
+    "price": 950.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_37_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_37_1.webp",
+      "Ecommerce Website/img/product/restored_37_2.webp",
+      "Ecommerce Website/img/product/restored_37_3.webp",
+      "Ecommerce Website/img/product/restored_37_4.webp",
+      "Ecommerce Website/img/product/restored_37_5.webp",
+      "Ecommerce Website/img/product/restored_37_6.webp",
+      "Ecommerce Website/img/product/restored_37_7.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Lame froide, longue durée de vie de la batterie et technologie Smart-Clip",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 38,
+    "name": "Lisseur professionnel MQ Max480 Slim Titanium",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_38_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_38_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Tools"
+    ],
+    "description": "Des résultats rapides, lisses et durables, faisant de cet outil le choix idéal pour les traitements à la kératine et le lissage intensif des cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Lisseur",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 39,
+    "name": "Tondeuse à cheveux rechargeable Kemei KM-5021",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_39_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_39_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Tondeuse professionnelle sans fil avec lame en acier inoxydable",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 40,
+    "name": "Tondeuse à cheveux professionnelle sans fil JRL FreshFade 2020C",
+    "price": 950.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_40_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_40_1.webp",
+      "Ecommerce Website/img/product/restored_40_2.webp",
+      "Ecommerce Website/img/product/restored_40_3.webp",
+      "Ecommerce Website/img/product/restored_40_4.webp",
+      "Ecommerce Website/img/product/restored_40_5.webp",
+      "Ecommerce Website/img/product/restored_40_6.webp",
+      "Ecommerce Website/img/product/restored_40_7.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Lame froide, longue durée de vie de la batterie et technologie Smart-Clip",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 41,
+    "name": "Tondeuse à cheveux rechargeable Kemei KM-5021",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_41_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_41_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Tondeuse professionnelle sans fil avec lame en acier inoxydable",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 42,
+    "name": "Tondeuse à cheveux professionnelle sans fil JRL ONYX FF2020C-B",
+    "price": 950.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_42_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_42_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Accessoires de beauté avec écran LED – Haute précision et moteur silencieux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 43,
+    "name": "Lisseur BaByliss PRO Sleek+",
+    "price": 850.0,
+    "old_price": 950.0,
+    "img": "Ecommerce Website/img/product/restored_43_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_43_1.webp"
+    ],
+    "categories": [
+      "Tools"
+    ],
+    "description": "Peigne amovible & Gestion avancée de la chaleur™ | 230°C",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Lisseur",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 44,
+    "name": "Bandido Neck Strip (5 rouleaux) – Papier de cou professionnel pour barbier",
+    "price": 850.0,
+    "old_price": 950.0,
+    "img": "Ecommerce Website/img/product/restored_44_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_44_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Barber Tools"
+    ],
+    "description": "Papier de cou jetable professionnel pour coupes de cheveux et rasage",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Bandido",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 45,
+    "name": "Tondeuse à cheveux professionnelle sans fil Kemei KM-1949",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_45_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_45_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Rechargeable par USB",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Tondeuse",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 46,
+    "name": "Lisseur professionnel MQ Max480 Slim Titanium",
+    "price": 980.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_46_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_46_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Tools"
+    ],
+    "description": "Des résultats rapides, lisses et durables, faisant de cet outil le choix idéal pour les traitements à la kératine et le lissage intensif des cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Lisseur",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 47,
+    "name": "BaByliss PRO BAB2172TTE Fer à Boucler 19 mm",
+    "price": 850.0,
+    "old_price": 950.0,
+    "img": "Ecommerce Website/img/product/restored_47_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_47_1.webp",
+      "Ecommerce Website/img/product/restored_47_2.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Tools"
+    ],
+    "description": "Céramique Tourmaline, Chaleur Réglable, Outil de Coiffage Professionnel",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "BaByliss",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 48,
+    "name": "Perfect Cosmetics Gommage Facial Citron 500 ml | Pour tous les types de peau",
+    "price": 119.0,
+    "old_price": 189.0,
+    "img": "Ecommerce Website/img/product/Perfect-Cosmetics-Lemon-Facial-Scrub-500ml-_-For-All-Skin-Types-becool-beauty-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/Perfect-Cosmetics-Lemon-Facial-Scrub-500ml-_-For-All-Skin-Types-becool-beauty-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Body Care"
+    ],
+    "description": "Exfoliant & Éclat 500ml | Pour Tous Types de Peaux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Perfect",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 49,
+    "name": "Perfect Cosmetic Gommage éclaircissant au fruit pour le visage 500 ml.",
+    "price": 179.0,
+    "old_price": 210.0,
+    "img": "Ecommerce Website/img/product/restored_49_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_49_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Exfoliant éclaircissant pour tous les types de peau.",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Perfect",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 50,
+    "name": "Gommage Éclaircissant au Menthol pour le Visage Perfect Cosmetics 500 ml",
+    "price": 95.0,
+    "old_price": 129.0,
+    "img": "Ecommerce Website/img/product/restored_50_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_50_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Exfoliating & Brightening | For All Skin Types",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gommage",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 51,
+    "name": "Beauty Care Cucumber Hydrating Facial Mask 500ml",
+    "price": 169.0,
+    "old_price": 189.0,
+    "img": "Ecommerce Website/img/product/restored_51_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_51_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Masque Visage Hydratant",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Beauty",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 52,
+    "name": "La Roche-Posay Effaclar Gel Moussant Purifiant – 400ml",
+    "price": 219.0,
+    "old_price": 254.0,
+    "img": "Ecommerce Website/img/product/restored_52_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_52_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Nettoyant pour peau grasse et à tendance acnéique",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "La",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 53,
+    "name": "Soskin Gel Nettoyant Purifiant Doux – 500ml",
+    "price": 129.0,
+    "old_price": 159.0,
+    "img": "Ecommerce Website/img/product/restored_53_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_53_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Nettoyant Profond pour Peau Grasse et Sujettes aux Imperfections",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Soskin",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 54,
+    "name": "SVR Gel Nettoyant Topialyse – 400ml pour Peaux Sensibles",
+    "price": 149.0,
+    "old_price": 180.0,
+    "img": "Ecommerce Website/img/product/restored_54_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_54_1.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Body Care",
+      "Top 10 Offers"
+    ],
+    "description": "Gel Douche Hydratant Doux pour le Corps et le Visage pour Peaux Sensibles",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "SVR",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 55,
+    "name": "Gel de Rasage Bandido Metallic Gold 1000 ml",
+    "price": 149.0,
+    "old_price": 180.0,
+    "img": "Ecommerce Website/img/product/restored_55_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_55_1.webp"
+    ],
+    "categories": [
+      "Barber Tools",
+      "Skin Care"
+    ],
+    "description": "Gel transparent non moussant pour un contour précis et un rasage hydratant de la barbe",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gel",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 56,
+    "name": "Gel de rasage Bandido Rouge 1000 ml",
+    "price": 100.0,
+    "old_price": 120.0,
+    "img": "Ecommerce Website/img/product/restored_56_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_56_1.webp"
+    ],
+    "categories": [
+      "Barber Tools",
+      "Skin Care",
+      "Makeup"
+    ],
+    "description": "Gel hydratant professionnel pour un rasage doux et précis",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gel",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 57,
+    "name": "Gel de rasage Bandido Métallique 1000 ml",
+    "price": 119.0,
+    "old_price": 159.0,
+    "img": "Ecommerce Website/img/product/restored_57_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_57_1.webp"
+    ],
+    "categories": [
+      "Barber Tools",
+      "Skin Care"
+    ],
+    "description": "Gel transparent hydratant pour un rasage précis et en douceur",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gel",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 58,
+    "name": "Gel de Rasage Bandido Homme Pearly Green 1000 ml",
+    "price": 35.0,
+    "old_price": 65.0,
+    "img": "Ecommerce Website/img/product/restored_58_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_58_1.webp"
+    ],
+    "categories": [
+      "Barber Tools"
+    ],
+    "description": "Gel transparent non moussant pour un contour précis de la barbe",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gel",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 59,
+    "name": "Gel de rasage Bandido Bleu 1000 ml",
+    "price": 169.0,
+    "old_price": 189.0,
+    "img": "Ecommerce Website/img/product/restored_59_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_59_1.webp"
+    ],
+    "categories": [
+      "Barber Tools",
+      "Skin Care"
+    ],
+    "description": "Rasage hydratant et doux pour hommes",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gel",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 60,
+    "name": "Bianna Eau Micellaire Nettoyante Douce – 400 ml",
+    "price": 179.0,
+    "old_price": 210.0,
+    "img": "Ecommerce Website/img/product/BIANNA-MICELLAIRE-H2O-au-The-Vert-et-au-Bambou-Nettoyant-en-Douceur.webp",
+    "images": [
+      "Ecommerce Website/img/product/BIANNA-MICELLAIRE-H2O-au-The-Vert-et-au-Bambou-Nettoyant-en-Douceur.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Thé Vert & Bambou, Nettoyant Doux et Efficace",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Bianna",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 61,
+    "name": "DermaDoc Gel Nettoyant Éclaircissant – 200 ml",
+    "price": 69.0,
+    "old_price": 95.0,
+    "img": "Ecommerce Website/img/product/restored_61_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_61_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Nettoyant en Profondeur & Booster d’Éclat pour Tous Types de Peaux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "DermaDoc",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 62,
+    "name": "Masque Capillaire Brésilien Protéiné Keratine Queen – 1000 ml",
+    "price": 143.0,
+    "old_price": 180.0,
+    "img": "Ecommerce Website/img/product/restored_62_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_62_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Réparation Profonde à la Kératine, Vitamine E & Oméga 3-9",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 63,
+    "name": "Huile Capillaire Brésilienne Protéinée Hydratante Keratine Queen 100 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/Keratine-Queen-Moisturizing-Protein-Brazilian-Hair-Oil-100ml-–-Argan-Keratin-Collagen-Repair-Serum-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/Keratine-Queen-Moisturizing-Protein-Brazilian-Hair-Oil-100ml-–-Argan-Keratin-Collagen-Repair-Serum-becool-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Beauty Accessories",
+      "Organic & Natural"
+    ],
+    "description": "Sérum réparateur à l’Argan, Kératine et Collagène",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Huile",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 64,
+    "name": "Masque Capillaire au Macadamia QUM Queen Mary – 300 ml",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/QUM-Queen-Mary-Macadamia-Hair-Mask-300ml-–-Nourishing-Smoothing-Sulfate-Free-Treatment-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/QUM-Queen-Mary-Macadamia-Hair-Mask-300ml-–-Nourishing-Smoothing-Sulfate-Free-Treatment-becool-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care",
+      "Beauty Accessories"
+    ],
+    "description": "Soin nourrissant et lissant sans sulfate",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 65,
+    "name": "Perfect Cosmetics Gommage Visage au Concombre 500 ml",
+    "price": 119.0,
+    "old_price": 189.0,
+    "img": "Ecommerce Website/img/product/pdt2_0_1_7_1_700x700_AAAAA89017_1-e1738238320165.webp",
+    "images": [
+      "Ecommerce Website/img/product/pdt2_0_1_7_1_700x700_AAAAA89017_1-e1738238320165.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Exfoliation Hydratante & Apaisante | Pour Peaux Sèches",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Perfect",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 66,
+    "name": "Masque Éclaircissant au Concombre Perfect Cosmetics – 500 ml",
+    "price": 179.0,
+    "old_price": 249.0,
+    "img": "Ecommerce Website/img/product/Perfect-Cosmetics-Cucumber-Lightening-Mask-500ml-–-Brightening-Soothing-Mask-for-All-Skin-Types-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/Perfect-Cosmetics-Cucumber-Lightening-Mask-500ml-–-Brightening-Soothing-Mask-for-All-Skin-Types-becool-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Masque éclaircissant et apaisant – Convient à tous les types de peau",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 67,
+    "name": "Perfect Cosmetic Gommage éclaircissant au fruit pour le visage 500 ml.",
+    "price": 179.0,
+    "old_price": 210.0,
+    "img": "Ecommerce Website/img/product/restored_67_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_67_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Exfoliant éclaircissant pour tous les types de peau.",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Perfect",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 68,
+    "name": "Perfect Cosmetics Gommage Or 500ml pour Tous Types de Peaux",
+    "price": 219.0,
+    "old_price": 254.0,
+    "img": "Ecommerce Website/img/product/restored_68_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_68_1.webp"
+    ],
+    "categories": [
+      "Body Care"
+    ],
+    "description": "Exfoliant Boosteur d'Éclat pour Tous Types de Peaux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Perfect",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 69,
+    "name": "Perfect Cosmetics Crème Gommante au Lait – Pour tous types de peau",
+    "price": 129.0,
+    "old_price": 169.0,
+    "img": "Ecommerce Website/img/product/Perfect-Cosmetics-Milk-Facial-Scrub-Cream-500-ml-–-For-All-Skin-Types-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/Perfect-Cosmetics-Milk-Facial-Scrub-Cream-500-ml-–-For-All-Skin-Types-becool-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Crème Gommante au Lait 500 ml – Pour tous types de peau",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Perfect",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 70,
+    "name": "Gommage Éclaircissant au Menthol pour le Visage Perfect Cosmetics 500 ml",
+    "price": 95.0,
+    "old_price": 129.0,
+    "img": "Ecommerce Website/img/product/restored_70_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_70_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Exfoliating & Brightening | For All Skin Types",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gommage",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 71,
+    "name": "Gommage Visage et Corps au Bois de Santal Perfect Cosmetics 500 ml",
+    "price": 219.0,
+    "old_price": 254.0,
+    "img": "Ecommerce Website/img/product/Perfect-Cosmetics-Sandalwood-Face-Body-Scrub-500ml-_-Exfoliating-Brightening-Care-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/Perfect-Cosmetics-Sandalwood-Face-Body-Scrub-500ml-_-Exfoliating-Brightening-Care-becool-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Body Care"
+    ],
+    "description": "Soin Exfoliant et Éclaircissant",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gommage",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 72,
+    "name": "Masque Facial à la Menthe Verte Perfect Cosmetics 500 ML",
+    "price": 129.0,
+    "old_price": 159.0,
+    "img": "Ecommerce Website/img/product/restored_72_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_72_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Nettoyage en Profondeur & Exfoliation | Peaux Normales à Sèches",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 73,
+    "name": "Masque Facial à l’Argile et à la Fraise Perfect Cosmetics 500 ml",
+    "price": 179.0,
+    "old_price": 210.0,
+    "img": "Ecommerce Website/img/product/restored_73_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_73_1.webp"
+    ],
+    "categories": [
+      "Hair Care"
+    ],
+    "description": "Nettoyage en Profondeur & Éclat Renforcé | Pour Tous Types de Peau",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 74,
+    "name": "Masque Visage Volcanique Perfect Cosmetics 500 ml",
+    "price": 129.0,
+    "old_price": 159.0,
+    "img": "Ecommerce Website/img/product/restored_74_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_74_1.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Skin Care"
+    ],
+    "description": "Nettoyage en Profondeur & Resserrement des Pores | Pour Tous Types de Peaux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 75,
+    "name": "NUXE Rêve de Miel Gel Lavant Surgras Visage & Corps 400 ml",
+    "price": 209.0,
+    "old_price": 270.0,
+    "img": "Ecommerce Website/img/product/nuxe-reve-de-miel-gel-lavant-surgras-visage-et-corps-400ml-peaux-seches-et-sensibles-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/nuxe-reve-de-miel-gel-lavant-surgras-visage-et-corps-400ml-peaux-seches-et-sensibles-600x600.webp",
+      "Ecommerce Website/img/product/3264680004063-9702927-VIEW5-REVE_DE_MIEL-FACE-AND-BODY-ULTRA-RICH-CLEANSING-GEL-400ML-2000x2000.jpg-600x600.webp",
+      "Ecommerce Website/img/product/3264680004063_autre1.jpg-600x600.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Body Care"
+    ],
+    "description": "Gel Lavant Surgras Visage & Corps",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "NUXE",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 76,
+    "name": "Gold Diamond Blindagem Morango 1L – Répare, Protège & Fait Briller",
+    "price": 700.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/Untitled design (1).webp",
+    "images": [
+      "Ecommerce Website/img/product/IMG_1885-600x712.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Bouclier Capillaire à la Technologie Fraise pour Cheveux Blonds & Argentés | Répare, Protège & Fait Briller",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Gold",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 77,
+    "name": "Camomilla Blu Gel Nettoyant Surgras 500 ml",
+    "price": 169.0,
+    "old_price": 189.0,
+    "img": "Ecommerce Website/img/product/restored_77_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_77_1.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Nettoyant Doux Nourrissant pour Peaux Sèches et Sensibles",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Camomilla",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 78,
+    "name": "Camomilla BLU Intime Rosa pH 7,0 – Nettoyant Intime Neutre 300 ml",
+    "price": 100.0,
+    "old_price": 120.0,
+    "img": "Ecommerce Website/img/product/camomilla-BLU-Becool-600x580.webp",
+    "images": [
+      "Ecommerce Website/img/product/camomilla-BLU-Becool-600x580.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Nettoyant intime neutre à la camomille 300 ml",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Camomilla",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 79,
+    "name": "Déodorant Roll-On Narta Homme Invisimax 48H – 50ml",
+    "price": 35.0,
+    "old_price": 65.0,
+    "img": "Ecommerce Website/img/product/restored_79_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_79_1.webp"
+    ],
+    "categories": [
+      "Body Care"
+    ],
+    "description": "Anti-traces, sans alcool, 50ml",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Déodorant",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 80,
+    "name": "SVR Gel Nettoyant Topialyse – 400ml pour Peaux Sensibles",
+    "price": 149.0,
+    "old_price": 180.0,
+    "img": "Ecommerce Website/img/product/restored_80_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_80_1.webp"
+    ],
+    "categories": [
+      "Skin Care",
+      "Body Care",
+      "Top 10 Offers"
+    ],
+    "description": "Gel Douche Hydratant Doux pour le Corps et le Visage pour Peaux Sensibles",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "SVR",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 81,
+    "name": "Nettoyant moussant CeraVe + Gel-crème hydratant contrôle de l’excès de sébum",
+    "price": 129.0,
+    "old_price": 169.0,
+    "img": "Ecommerce Website/img/product/CeraVe-Foaming-Cleanser-473ml-Oil-Control-Moisturising-Gel-Cream-52ml-Pack-becool-maroc-600x600.webp",
+    "images": [
+      "Ecommerce Website/img/product/CeraVe-Foaming-Cleanser-473ml-Oil-Control-Moisturising-Gel-Cream-52ml-Pack-becool-maroc-600x600.webp"
+    ],
+    "categories": [
+      "Skin Care"
+    ],
+    "description": "Routine complète de soins pour peau grasse",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Nettoyant",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 82,
+    "name": "Sérum L’Oréal Paris Elseve Dream Long Lissant 100ml",
+    "price": 800.0,
+    "old_price": "",
+    "img": "Ecommerce Website/img/product/restored_82_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_82_1.webp"
+    ],
+    "categories": [
+      "Body Care"
+    ],
+    "description": "Anti-Frisottis & Protection Thermique",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Sérum",
+    "warranty": "1 Year Warranty"
+  },
+  {
+    "id": 83,
+    "name": "Masque capillaire Elegance à l'aloe vera 1000 ml – Réparation en profondeur et hydratation",
+    "price": 650.0,
+    "old_price": 900.0,
+    "img": "Ecommerce Website/img/product/restored_83_1.webp",
+    "images": [
+      "Ecommerce Website/img/product/restored_83_1.webp",
+      "Ecommerce Website/img/product/restored_83_3.webp"
+    ],
+    "categories": [
+      "Hair Care",
+      "Beauty Accessories"
+    ],
+    "description": "Réparation Intense, Hydratation & Croissance | Pour Tous Types de Cheveux",
+    "features": [
+      "Produit original importé",
+      "Haute qualité professionnelle",
+      "Convient à tous les types de cheveux et de peau",
+      "Livraison rapide au Maroc"
+    ],
+    "brand": "Masque",
+    "warranty": "1 Year Warranty"
+  }
+]

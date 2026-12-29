@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Content Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+            padding: 20px;
+        }
+        .wrap { max-width: 1040px; margin: 0 auto; }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .back-link {
+            color: #b07f4f;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        h1 { font-size: 30px; }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,.08);
+            margin-bottom: 18px;
+        }
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 14px;
+            color: #111827;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        label { font-size: 13px; font-weight: 700; color: #374151; }
+        input[type="text"], input[type="range"], textarea {
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 14px;
+            width: 100%;
+        }
+        input[type="range"] { padding: 8px 0; border: none; }
+        textarea { min-height: 100px; resize: vertical; }
+        .toggle-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-primary { background: linear-gradient(135deg, #d4a574 0%, #b8865a 100%); color: #fff; }
+        .btn-secondary { background: #1f2937; color: #fff; }
+        .btn-light { background: #e5e7eb; color: #1f2937; }
+        .note {
+            font-size: 13px;
+            color: #4b5563;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+        .status {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #166534;
+            min-height: 20px;
+        }
+        .mini-layout-preview {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .mini-layout-preview.is-mobile {
+            max-width: 390px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.12);
+        }
+        .mini-layout-preview.is-mobile .mini-header {
+            height: 76px;
+            padding: 0 10px;
+        }
+        .mini-layout-preview.is-mobile .mini-nav {
+            display: none;
+        }
+        .mini-layout-preview.is-mobile .mini-hero {
+            height: 300px;
+        }
+        .mini-layout-preview.is-mobile .mini-hero-content {
+            max-width: 88%;
+            padding: 12px;
+        }
+        .mini-layout-preview.is-mobile .mini-logo-wrap {
+            width: 160px;
+            height: 64px;
+        }
+        .preview-mode-switch {
+            display: inline-flex;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            background: #f3f4f6;
+            padding: 6px;
+            border-radius: 999px;
+        }
+        .preview-mode-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            background: transparent;
+            color: #374151;
+            cursor: pointer;
+        }
+        .preview-mode-btn.active {
+            background: #111827;
+            color: #fff;
+        }
+        .mini-header {
+            height: 56px;
+            background: rgba(15, 23, 42, .86);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            position: relative;
+            backdrop-filter: blur(2px);
+        }
+        .mini-logo-wrap {
+            position: relative;
+            width: 180px;
+            height: 60px;
+            border: 1px dashed rgba(255,255,255,.25);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .mini-logo-wrap img {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            width: 120px;
+            height: auto;
+            object-fit: contain;
+            transform: translateY(-50%);
+            cursor: default;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        .mini-layout-preview.is-mobile .mini-logo-wrap img {
+            width: 140px;
+        }
+        .mini-nav {
+            display: flex;
+            gap: 10px;
+            font-size: 10px;
+            opacity: .9;
+        }
+        .mini-header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mini-search {
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 999px;
+            height: 26px;
+            width: 110px;
+            color: rgba(255,255,255,.85);
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mini-icon-pill {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            background: rgba(255,255,255,.08);
+        }
+        .mini-hero {
+            position: relative;
+            height: 230px;
+            background: #111827 center/cover no-repeat;
+            display: flex;
+            align-items: flex-end;
+        }
+        .mini-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.65));
+        }
+        .mini-hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 14px;
+            color: #fff;
+            max-width: 65%;
+        }
+        .mini-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(212,165,116,.92);
+            color: #1f2937;
+            border-radius: 999px;
+            padding: 3px 8px;
+            margin-bottom: 8px;
+        }
+        .mini-title {
+            font-size: 18px;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .mini-subtitle {
+            font-size: 11px;
+            opacity: .95;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .mini-cta {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg,#d4a574,#b8865a);
+            border-radius: 999px;
+            padding: 5px 10px;
+        }
+        .logo-quick-meta {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .fav-preview-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .fav-box {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            min-width: 130px;
+            text-align: center;
+        }
+        .fav-box img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            display: block;
+            margin: 0 auto 6px;
+        }
+        .hidden-px { display: none !important; }
+        .logo-only-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        @media (max-width: 900px) {}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar">
+            <a class="back-link" href="admin-orders.html"><i class="fas fa-arrow-left"></i> Back to Admin</a>
+            <h1><i class="fas fa-sliders-h"></i> Site Content Control</h1>
+        </div>
+
+        <div class="card">
+            <h2>Home Hero Content</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="heroBadge">Badge</label>
+                    <input id="heroBadge" type="text" placeholder="New Collection 2025">
+                </div>
+                <div class="field">
+                    <label for="heroCtaText">Button Text</label>
+                    <input id="heroCtaText" type="text" placeholder="Shop Collection">
+                </div>
+                <div class="field">
+                    <label for="heroCtaLink">Button Link</label>
+                    <input id="heroCtaLink" type="text" placeholder="products.html">
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label for="heroTitle">Title</label>
+                    <input id="heroTitle" type="text" placeholder="Discover Your Natural Beauty">
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label for="heroSubtitle">Subtitle</label>
+                    <textarea id="heroSubtitle" placeholder="Premium beauty products..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Promo Block Content</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="promoTitle">Promo Title</label>
+                    <input id="promoTitle" type="text" placeholder="Get 20% Off Today">
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label for="promoDesc">Promo Description</label>
+                    <textarea id="promoDesc" placeholder="Treat yourself to our bestsellers..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Branding (Logo Only)</h2>
+            <div class="grid">
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label for="siteLogo">Logo Source</label>
+                    <input id="siteLogo" type="text" placeholder="Auto filled after upload">
+                    <div class="actions">
+                        <button class="btn-secondary" type="button" id="uploadSiteLogoBtn"><i class="fas fa-upload"></i> Upload Logo from PC</button>
+                        <input id="siteLogoFile" type="file" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+            </div>
+
+            <p class="note">Change only the logo source. Size and position are fixed for consistent layout.</p>
+            <div class="note" style="margin-top:12px;">Live preview of header + hero (what your client will see):</div>
+            <div class="preview-mode-switch" role="group" aria-label="Preview mode">
+                <button type="button" class="preview-mode-btn active" id="previewDesktopBtn">Desktop</button>
+                <button type="button" class="preview-mode-btn" id="previewMobileBtn">Mobile</button>
+            </div>
+            <div class="mini-layout-preview" id="miniLayoutPreview" style="margin-top:8px;">
+                <div class="mini-header">
+                    <div class="mini-logo-wrap">
+                        <img id="miniHeaderLogo" src="" alt="mini logo">
+                    </div>
+                    <div class="mini-nav">
+                        <span>HOME</span><span>PRODUCTS</span><span>CONTACT</span>
+                    </div>
+                    <div class="mini-header-right">
+                        <span class="mini-search">search</span>
+                        <span class="mini-icon-pill"><i class="fas fa-heart"></i></span>
+                        <span class="mini-icon-pill"><i class="fas fa-cart-shopping"></i></span>
+                        <span class="mini-icon-pill"><i class="fas fa-user"></i></span>
+                    </div>
+                </div>
+                <div class="mini-hero" id="miniHeroBg">
+                    <div class="mini-overlay"></div>
+                    <div class="mini-hero-content">
+                        <span class="mini-badge" id="miniHeroBadge">New Collection</span>
+                        <div class="mini-title" id="miniHeroTitle">Discover Your Natural Beauty</div>
+                        <div class="mini-subtitle" id="miniHeroSubtitle">Premium beauty products...</div>
+                        <span class="mini-cta" id="miniHeroCta">Shop Collection</span>
+                    </div>
+                </div>
+            </div>
+            <div class="logo-quick-meta">
+                <span id="miniLogoMeta">Logo preview updates instantly</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Favicons (Same easy method)</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="siteFavicon">Desktop / Browser Favicon</label>
+                    <input id="siteFavicon" type="text" placeholder="Auto filled after upload">
+                    <div class="actions">
+                        <button class="btn-light" type="button" id="uploadFaviconBtn"><i class="fas fa-upload"></i> Upload Favicon</button>
+                        <input id="siteFaviconFile" type="file" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="siteFaviconMobile">Mobile / App Icon</label>
+                    <input id="siteFaviconMobile" type="text" placeholder="Auto filled after upload">
+                    <div class="actions">
+                        <button class="btn-light" type="button" id="uploadFaviconMobileBtn"><i class="fas fa-upload"></i> Upload Mobile Icon</button>
+                        <input id="siteFaviconMobileFile" type="file" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label for="faviconPreviewSizeRange">Favicon Preview Size</label>
+                    <input id="faviconPreviewSizeRange" type="range" min="24" max="120" step="1" value="64">
+                    <p class="note" style="margin-top:4px;">Control icon size inside admin preview.</p>
+                </div>
+                <input id="faviconPreviewSize" class="hidden-px" type="text" value="64">
+            </div>
+            <div class="fav-preview-row">
+                <div class="fav-box">
+                    <img id="siteFaviconPreview" alt="Desktop favicon preview">
+                    <div style="font-size:12px;color:#6b7280;">Desktop</div>
+                </div>
+                <div class="fav-box">
+                    <img id="siteFaviconMobilePreview" alt="Mobile favicon preview">
+                    <div style="font-size:12px;color:#6b7280;">Mobile</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Homepage Images</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="heroDesktopImg">Hero Desktop Image URL</label>
+                    <input id="heroDesktopImg" type="text" placeholder="Ecommerce Website/giorgio-trovato...jpg">
+                    <div class="actions">
+                        <button class="btn-light" type="button" id="uploadHeroDesktopBtn"><i class="fas fa-upload"></i> Upload</button>
+                        <input id="heroDesktopImgFile" type="file" accept="image/*" style="display:none;">
+                    </div>
+                    <img id="heroDesktopImgPreview" alt="Hero desktop preview" style="margin-top:10px;max-width:220px;max-height:120px;border:1px solid #e5e7eb;border-radius:8px;padding:6px;background:#fff;display:none;">
+                </div>
+                <div class="field">
+                    <label for="heroMobileImg">Hero Mobile Image URL</label>
+                    <input id="heroMobileImg" type="text" placeholder="Ecommerce%20Website/andrea-donato...jpg">
+                    <div class="actions">
+                        <button class="btn-light" type="button" id="uploadHeroMobileBtn"><i class="fas fa-upload"></i> Upload</button>
+                        <input id="heroMobileImgFile" type="file" accept="image/*" style="display:none;">
+                    </div>
+                    <img id="heroMobileImgPreview" alt="Hero mobile preview" style="margin-top:10px;max-width:220px;max-height:120px;border:1px solid #e5e7eb;border-radius:8px;padding:6px;background:#fff;display:none;">
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label for="promoImg">Promo Image URL</label>
+                    <input id="promoImg" type="text" placeholder="Ecommerce Website/upscalemedia-transformed...png">
+                    <div class="actions">
+                        <button class="btn-light" type="button" id="uploadPromoBtn"><i class="fas fa-upload"></i> Upload</button>
+                        <input id="promoImgFile" type="file" accept="image/*" style="display:none;">
+                    </div>
+                    <img id="promoImgPreview" alt="Promo preview" style="margin-top:10px;max-width:220px;max-height:120px;border:1px solid #e5e7eb;border-radius:8px;padding:6px;background:#fff;display:none;">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Show / Hide Sections (Homepage)</h2>
+            <div class="toggle-list">
+                <label class="toggle-item"><input type="checkbox" id="toggleFeatured"> Featured Collections</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleHotDeals"> Hot Deals</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleWhyChoose"> Why Choose Us</label>
+                <label class="toggle-item"><input type="checkbox" id="togglePromo"> Promo Banner</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleCategories"> Categories</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleHairCare"> Hair Care</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleAbout"> About Section</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleBrands"> Brands</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleTestimonials"> Testimonials</label>
+                <label class="toggle-item"><input type="checkbox" id="toggleReels"> Reels</label>
+            </div>
+            <p class="note">These controls let non-technical clients manage homepage visibility without touching code.</p>
+        </div>
+
+        <div class="card">
+            <h2>Actions</h2>
+            <div class="actions">
+                <button class="btn-primary" id="saveBtn"><i class="fas fa-save"></i> Save Settings</button>
+                <button class="btn-secondary" id="publishBtn"><i class="fas fa-rocket"></i> Save & Open Homepage</button>
+                <button class="btn-light" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset Defaults</button>
+            </div>
+            <div class="status" id="statusMsg"></div>
+        </div>
+    </div>
+
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-content.js"></script>
+</body>
+</html>

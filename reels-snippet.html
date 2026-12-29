@@ -1,0 +1,139 @@
+<!--
+  ====================================================
+  REELS + PRODUCT SECTION — HTML Snippet
+  Paste this block inside index.html where you want it.
+  Also add to <head>:
+    <link rel="stylesheet" href="css/reels.css">
+  And before     <script src="js/header-component.js?v=4.1"></script>
+</body>:
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/reels.js"></script>
+  ====================================================
+-->
+
+<!-- ========== REELS SECTION ========== -->
+<!-- EDIT: Change title below or via CSS variable -->
+<section class="reels-section" aria-label="Featured Reels">
+  <div class="reels-section__header">
+    <h2 class="reels-section__title">Blooming looks good on you</h2>
+    <!-- EDIT: Change or remove subtitle -->
+    <p class="reels-section__subtitle">Real results from real people</p>
+  </div>
+
+  <!-- SWIPER CAROUSEL -->
+  <div class="reels-swiper-wrap">
+    <button class="reels-nav-btn reels-nav-prev" aria-label="Previous reel">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="swiper reels-swiper">
+      <div class="swiper-wrapper">
+        <!-- Slides rendered dynamically by reels.js -->
+      </div>
+    </div>
+    <button class="reels-nav-btn reels-nav-next" aria-label="Next reel">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ========== DESKTOP MODAL ========== -->
+<div id="reels-modal" class="reels-modal" role="dialog" aria-modal="true"
+     aria-label="Reel viewer" aria-hidden="true">
+
+  <!-- Close -->
+  <button id="modal-close-btn" class="reels-modal__close" aria-label="Close">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  <!-- Prev / Next -->
+  <div class="reels-modal__nav reels-modal__nav--prev">
+    <button id="modal-prev-btn" aria-label="Previous reel">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+  </div>
+  <div class="reels-modal__nav reels-modal__nav--next">
+    <button id="modal-next-btn" aria-label="Next reel">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Inner Layout (Now a Swiper for Peek Effect) -->
+  <div class="reels-modal__inner">
+    <div class="swiper modal-swiper">
+      <div class="swiper-wrapper" id="modal-swiper-wrapper">
+        <!-- Dynamic slides: .swiper-slide > .reels-modal__content-box -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MOBILE VIEWER ========== -->
+<div id="reels-viewer" class="reels-viewer" role="dialog" aria-modal="true" aria-label="Reels viewer">
+  <button id="viewer-close-btn" class="reels-viewer__close" aria-label="Close viewer">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <span id="viewer-counter" class="reels-viewer__counter" aria-live="polite">1 / 9</span>
+  <div class="reels-viewer__track">
+    <!-- Slides rendered dynamically by reels.js -->
+  </div>
+</div>
+
+<!-- ========== BOTTOM SHEET (Mobile) ========== -->
+<div id="reels-sheet-backdrop" class="reels-sheet__backdrop" role="presentation"></div>
+<div id="reels-sheet" class="reels-sheet" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="reels-sheet__handle-bar" aria-hidden="true"></div>
+  <button id="sheet-close-btn" class="reels-sheet__close" aria-label="Close">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  <div class="reels-sheet__header">
+    <img id="sheet-product-img" src="" alt="Product">
+    <div class="reels-sheet__info">
+      <p id="sheet-product-title" class="reels-sheet__title"></p>
+      <p id="sheet-product-price" class="reels-sheet__price"></p>
+    </div>
+  </div>
+
+  <div id="sheet-variants" class="reels-sheet__variants" role="group" aria-label="Variants"></div>
+
+  <div class="reels-sheet__qty" role="group" aria-label="Quantity">
+    <button id="sheet-qty-minus" class="reels-sheet__qty-btn" aria-label="Decrease">−</button>
+    <span id="sheet-qty-val" class="reels-sheet__qty-val" aria-live="polite">1</span>
+    <button id="sheet-qty-plus" class="reels-sheet__qty-btn" aria-label="Increase">+</button>
+  </div>
+
+  <div class="reels-sheet__footer">
+    <a id="sheet-more-info" class="reels-sheet__footer-btn reels-sheet__footer-btn--more" href="" target="_blank">More info</a>
+    <button id="sheet-add-btn" class="reels-sheet__add-btn">Shop Now</button>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div id="reels-toast" class="reels-toast" role="status" aria-live="polite"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

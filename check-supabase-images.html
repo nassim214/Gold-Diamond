@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image URL Checker</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #fff; }
+        h2 { color: #d4a574; }
+        .row { background: #2a2a2a; margin: 8px 0; padding: 12px; border-radius: 6px; border-left: 4px solid #555; }
+        .row.ok { border-left-color: #22c55e; }
+        .row.bad { border-left-color: #ef4444; background: #3a1a1a; }
+        .url { color: #60a5fa; word-break: break-all; font-size: 13px; }
+        .name { color: #facc15; font-size: 14px; margin-bottom: 5px; }
+        .status { font-size: 12px; margin-top: 5px; }
+        .ok-text { color: #22c55e; }
+        .bad-text { color: #ef4444; }
+        img.thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; margin-top: 6px; }
+        #summary { background: #d4a574; color: #000; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 16px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>🔍 Supabase Image URL Checker</h2>
+    <div id="summary">⏳ Connecting to Supabase...</div>
+    <div id="results"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://dvmccbedxmjfqlltgfvf.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2bWNjYmVkeG1qZnFsbHRnZnZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MzYwMzIsImV4cCI6MjA4MDAxMjAzMn0.NoeG-5W_R68DZjaG1nU8ahZ8Bmg3roEAIsLzDmKsXKs';
+
+        async function checkImages() {
+            const summaryEl = document.getElementById('summary');
+            const resultsEl = document.getElementById('results');
+
+            try {
+                const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                const { data: products, error } = await client
+                    .from('products')
+                    .select('id, name, img, images')
+                    .order('id', { ascending: true })
+                    .limit(30);
+
+                if (error) throw error;
+
+                let badCount = 0;
+                let okCount = 0;
+                let html = '';
+
+                products.forEach(p => {
+                    const url = p.img || '';
+                    const isBlob = url.startsWith('blob:');
+                    const isAbsoluteWin = url.includes(':\\') || url.includes('C:/') || url.includes('D:/');
+                    const isEmpty = !url;
+                    const isLocalPath = !url.startsWith('http') && !url.startsWith('blob:') && url !== '';
+                    const isHttp = url.startsWith('http');
+
+                    let statusClass = 'ok';
+                    let statusText = '✅ Relative path (marche local)';
+
+                    if (isEmpty) {
+                        statusClass = 'bad';
+                        statusText = '❌ VIDE - pas d\'image!';
+                        badCount++;
+                    } else if (isBlob) {
+                        statusClass = 'bad';
+                        statusText = '❌ BLOB URL - marche JAMAIS en ligne!';
+                        badCount++;
+                    } else if (isAbsoluteWin) {
+                        statusClass = 'bad';
+                        statusText = '❌ Chemin Windows absolu - marche JAMAIS!';
+                        badCount++;
+                    } else if (isHttp) {
+                        statusClass = 'ok';
+                        statusText = '✅ URL complète HTTP - parfait!';
+                        okCount++;
+                    } else if (isLocalPath) {
+                        statusClass = 'ok';
+                        statusText = '⚠️ Chemin relatif - marche local seulement';
+                        okCount++;
+                    }
+
+                    // Parse images field
+                    let imagesArr = [];
+                    try {
+                        if (Array.isArray(p.images)) imagesArr = p.images;
+                        else if (typeof p.images === 'string') imagesArr = JSON.parse(p.images);
+                    } catch(e) {}
+
+                    html += `
+                        <div class="row ${statusClass}">
+                            <div class="name">ID ${p.id} — ${p.name || 'Sans nom'}</div>
+                            <div class="url">img: "${url}"</div>
+                            <div class="status ${statusClass === 'ok' ? 'ok-text' : 'bad-text'}">${statusText}</div>
+                            ${url ? `<img class="thumb" src="${url}" onerror="this.style.border='3px solid red'; this.alt='BROKEN'">` : '<span style="color:red">No image to show</span>'}
+                            ${imagesArr.length > 0 ? `<div style="font-size:11px; color:#aaa; margin-top:4px">images[]: ${imagesArr.length} item(s) — "${imagesArr[0]}"</div>` : '<div style="font-size:11px; color:#ef4444;">images[]: VIDE</div>'}
+                        </div>
+                    `;
+                });
+
+                summaryEl.innerHTML = `
+                    📊 ${products.length} produits trouvés<br>
+                    ✅ OK: ${okCount} &nbsp;|&nbsp; ❌ Problèmes: ${badCount}<br>
+                    <span style="font-size:13px; font-weight:normal">👇 Regarde les images avec bord rouge = cassées</span>
+                `;
+                resultsEl.innerHTML = html;
+
+            } catch (err) {
+                summaryEl.style.background = '#ef4444';
+                summaryEl.innerHTML = '❌ Erreur Supabase: ' + err.message;
+                console.error(err);
+            }
+        }
+
+        // Wait for Supabase lib to load
+        setTimeout(checkImages, 800);
+    </script>
+</body>
+</html>

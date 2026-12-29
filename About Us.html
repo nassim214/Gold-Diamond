@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about moncefpro, Morocco's premier destination for luxury beauty and cosmetics. Our mission is to provide authentic, high-quality professional beauty supplies.">
+    <meta name="keywords" content="about moncefpro, luxury beauty morocco, professional cosmetics, authentic beauty supplies">
+    <link rel="icon" href="Ecommerce Website/img/icon.webp">
+    <title>About Us - moncefpro | Premium Beauty & Cosmetics in Morocco</title>
+    <link rel="canonical" href="https://moncefpro.ma/About%20Us.html">
+
+    <link rel="stylesheet" href="css/style.css?v=50.0">
+    <link rel="stylesheet" href="css/style_aboutus.css?v=11.0">
+    <link rel="stylesheet" href="css/about-premium.css?v=4.0">
+    <link rel="stylesheet" href="css/responsiveness-global.css?v=3.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script defer src="js/security-config.js"></script>
+    <script defer src="js/security-engine.js"></script>
+    <script defer src="js/cart-manager.js"></script>
+    <script defer src="js/form-handler.js"></script>
+
+
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "moncefpro",
+        "description": "Premium Beauty & Cosmetics Store",
+        "url": "https://moncefpro.ma",
+        "logo": "https://moncefpro.ma/Ecommerce%20Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r%20(1).png",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "availableLanguage": ["English", "Arabic"]
+        },
+        "sameAs": [
+            "https://web.facebook.com/profile.php?id=100076101701065&locale=fr_FR",
+            "https://www.instagram.com/moncef_brasil_pro/"
+        ]
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "moncefpro",
+        "url": "https://moncefpro.ma",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://moncefpro.ma/products.html?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+
+    <link rel="stylesheet" href="css/mobile-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/header-clean.css?v=4.9">
+</head>
+
+<body class="about-premium-page">
+
+    <!-- CART SIDEBAR -->
+    <div class="cart">
+        <div class="top_cart">
+            <h3>cart items: <span class="count_items_cart">0</span></h3>
+            <span onclick="open_close_cart()" class="close_cart"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="items_in_cart" id="cart_items"></div>
+        <div class="bottom_cart">
+            <div class="total">
+                <p>subtotal</p>
+                <p class="price_cart_total">0 DH</p>
+            </div>
+            <div class="button_cart">
+                <a href="checkout.html" class="button_cart btn">checkout</a>
+                <span class="btn_cart trans_bg btn"><a href="products.html">shop more</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITES SIDEBAR -->
+    <div class="favorites">
+        <div class="top_favorites">
+            <h3>favorite items: <span class="count_favorites_sidebar">0</span></h3>
+            <span onclick="open_close_favorites()" class="close_favorites"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div class="items_in_favorites" id="favorites_items">
+            <!-- Favorites items will be displayed here -->
+        </div>
+
+        <div class="bottom_favorites">
+            <div class="button_favorites">
+                <a href="products.html" class="btn_favorites btn">view all favorites</a>
+                <span class="btn_favorites trans_bg btn"><a href="products.html">continue shopping</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="global-header"></div>
+
+    <main>
+        <!-- PREMIUM HERO SECTION -->
+        <section class="about-hero-premium">
+            <div class="container">
+                <span class="header-pre-title" style="color: rgba(255,255,255,0.8); margin-bottom: 20px;">OUR STORY</span>
+                <h1>Crafting Excellence</h1>
+                <p>Your trusted partner in professional beauty and barber supplies across Morocco. We bring quality, authenticity, and excellence to every product.</p>
+            </div>
+        </section>
+
+        <!-- OUR STORY -->
+        <section class="about-story-rich">
+            <div class="container">
+                <div class="about-story-grid">
+                    <div class="story-visual-side">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800" alt="moncefpro Journey">
+                    </div>
+                    <div class="story-text-side">
+                        <h2>The moncefpro Heritage</h2>
+                        <p>Founded with a passion for beauty and excellence, moncefpro has become Morocco's leading supplier of professional beauty and barber products. Our journey began with a simple vision: to provide authentic, high-quality products that professionals and enthusiasts can trust.</p>
+                        <p>Over the years, we've built strong relationships with the world's top beauty brands, ensuring that every product in our catalog meets the highest standards of quality and authenticity. From hair care to makeup, we offer a comprehensive range that caters to all your beauty needs.</p>
+                        <p>Today, we're proud to serve thousands of satisfied customers across Morocco, delivering not just products, but solutions that enhance beauty and boost confidence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR VALUES -->
+        <section class="about-values-premium">
+            <div class="container">
+                <div class="section-title-center">
+                    <h2>Our Core Values</h2>
+                    <p>The principles that guide everything we do</p>
+                </div>
+                <div class="values-grid-minimal">
+                    <div class="value-card-premium">
+                        <div class="value-icon-box"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Authenticity</h3>
+                        <p>We guarantee 100% authentic products sourced directly from official distributors. Your trust is our priority.</p>
+                    </div>
+
+                    <div class="value-card-premium">
+                        <div class="value-icon-box"><i class="fa-solid fa-star"></i></div>
+                        <h3>Quality First</h3>
+                        <p>Every product undergoes strict quality checks to ensure you receive only the best for your beauty needs.</p>
+                    </div>
+
+                    <div class="value-card-premium">
+                        <div class="value-icon-box"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3>Fast Delivery</h3>
+                        <p>We ship orders within 24-48 hours and deliver across Morocco in 2-5 business days.</p>
+                    </div>
+
+                    <div class="value-card-premium">
+                        <div class="value-icon-box"><i class="fa-solid fa-headset"></i></div>
+                        <h3>Expert Support</h3>
+                        <p>Our dedicated team is always ready to assist you with product selection and any questions you may have.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="about-stats-lux">
+            <div class="container">
+                <div class="stats-grid-clean">
+                    <div class="stat-box-large">
+                        <span class="stat-num">10K+</span>
+                        <span class="stat-lab">Happy Customers</span>
+                    </div>
+                    <div class="stat-box-large">
+                        <span class="stat-num">500+</span>
+                        <span class="stat-lab">Premium Products</span>
+                    </div>
+                    <div class="stat-box-large">
+                        <span class="stat-num">50+</span>
+                        <span class="stat-lab">Global Brands</span>
+                    </div>
+                    <div class="stat-box-large">
+                        <span class="stat-num">5</span>
+                        <span class="stat-lab">Years of Excellence</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR TEAM -->
+        <section class="about-team-lux">
+            <div class="container">
+                <div class="section-title-center">
+                    <h2>Meet Our Experts</h2>
+                    <p>The passionate people behind moncefpro</p>
+                </div>
+                <div class="team-grid-clean">
+                    <div class="team-card-minimal">
+                        <div class="member-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="Ahmed Bennani">
+                        </div>
+                        <h3>Ahmed Bennani</h3>
+                        <span>Founder & CEO</span>
+                    </div>
+
+                    <div class="team-card-minimal">
+                        <div class="member-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400" alt="Fatima Zahra">
+                        </div>
+                        <h3>Fatima Zahra</h3>
+                        <span>Marketing Director</span>
+                    </div>
+
+                    <div class="team-card-minimal">
+                        <div class="member-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" alt="Youssef Alami">
+                        </div>
+                        <h3>Youssef Alami</h3>
+                        <span>Operations Manager</span>
+                    </div>
+
+                    <div class="team-card-minimal">
+                        <div class="member-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Salma Idrissi">
+                        </div>
+                        <h3>Salma Idrissi</h3>
+                        <span>Support Lead</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="about-cta-premium">
+            <div class="container">
+                <div class="cta-box-lux">
+                    <h2>Ready to Experience Excellence?</h2>
+                    <p>Join thousands of satisfied customers who trust moncefpro for their beauty and grooming needs. Browse our extensive collection of authentic products today.</p>
+                    <a href="products.html" class="cta-btn-lux">Explore Collection</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="big_row">
+                <img class="logo_footer" src="Ecommerce Website/img/Design sans titre (5).webp" alt="Product Image"  loading="lazy">
+                <p>Your trusted source for professional beauty and barber supplies in Morocco.</p>
+                <div class="icons_footer">
+                    <a href="https://web.facebook.com/profile.php?id=100076101701065&amp;locale=fr_FR" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/moncef_brasil_pro/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/212645520062" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Find it Fast</h4>
+                <div class="links">
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Hair care</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Make up</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Care skin</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Nails</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Quick Links</h4>
+                <div class="links">
+                    <a href="index.html"><i class="fa-solid fa-caret-right"></i>Home</a>
+                    <a href="products.html"><i class="fa-solid fa-caret-right"></i>Products</a>
+                    <div class="payment_img">
+                        <img src="Ecommerce Website/img/payment_method.webp" alt="Secure payment methods available at moncefpro" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script defer src="js/optimization.js"></script>
+    <script defer src="js/favorites-manager.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/header-scroll.js?v=50.1"></script>
+    <script defer src="js/search-listeners.js?v=2.6"></script>
+
+
+    <!-- ScrollReveal Animation Library -->
+    <script defer src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script defer src="js/scrollreveal-init.js"></script>
+
+
+
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js?v=7.0" defer></script>
+    <script src="js/auth.js?v=7.0" defer></script>
+    <script defer src="js/mobile-menu.js?v=1.0"></script>
+
+    <!-- Unified Mobile Menu structure appended at end of document -->
+    <div id="mobile-offcanvas-backdrop"></div>
+    <nav id="mobile-offcanvas-menu">
+        <div class="offcanvas-header">
+            <button id="mobile-offcanvas-close" aria-label="Close Mobile Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img src="Ecommerce Website/logo.png" alt="moncefpro" class="offcanvas-logo" loading="lazy" decoding="async">
+            <span class="offcanvas-title">MONCEFPRO</span>
+        </div>
+        
+        <ul class="offcanvas-nav-list">
+            <li class="active"><a href="index.html">Home</a></li>
+            <li class="has_dropdown">
+                <a href="products.html">Products <i class="fa-solid fa-chevron-down dropdown_icon"></i></a>
+                <div class="offcanvas-dropdown-menu">
+                    <a href="products.html?category=Hair%20Care"><i class="fas fa-pump-soap"></i> Hair Care</a>
+                    <a href="products.html?category=Skin%20Care"><i class="fas fa-spa"></i> Skin Care</a>
+                    <a href="products.html?category=Makeup"><i class="fas fa-brush"></i> Makeup</a>
+                    <a href="products.html?category=Barber%20%26%20Grooming"><i class="fas fa-cut"></i> Barber & Grooming</a>
+                    <a href="products.html?category=Body%20Care"><i class="fas fa-seedling"></i> Body Care</a>
+                    <a href="products.html?category=Accessories"><i class="fas fa-gem"></i> Accessories</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+    <script defer src="js/header-component.js?v=4.1"></script>
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MANAUS Tropical Fruits — Organic American Hair Protein. Made in USA. 0% Formol. Linseed, Coconut & Avocado oils.">
+    <title>MANAUS Tropical Fruits — Organic Hair Protein | moncefpro</title>
+    <link rel="icon" href="Ecommerce Website/img/icon.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/manaus-landing.css?v=2.0">
+    <link rel="stylesheet" href="css/responsiveness-global.css?v=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js?v=7.0" defer></script>
+    <script src="js/auth.js?v=7.0" defer></script>
+    <script src="js/main.js?v=7.0" defer></script>
+    <script src="js/items_home.js?v=7.0" defer></script>
+    <script src="js/manaus-config.js?v=2.0" defer></script>
+    <script src="js/manaus-landing.js?v=2.0" defer></script>
+</head>
+<body class="manaus-page">
+
+    <a href="index.html" class="manaus-back" aria-label="Back to store">
+        <i class="fa-solid fa-arrow-left"></i> moncefpro
+    </a>
+
+    <div class="manaus-experience">
+
+        <!-- Fixed bottle stage — 360° rotation -->
+        <div class="manaus-stage" id="manausStage">
+            <div class="manaus-stage__inner">
+                <div class="manaus-stage__particles"></div>
+                <div class="manaus-viewer" id="manausViewer" role="img" aria-label="MANAUS bottle — drag to rotate">
+                    <img id="manausBottle" src="assets/models/manaus-hero.jpg" alt="MANAUS Tropical Fruits Organic Protein" draggable="false">
+                    <div class="manaus-viewer__hint" id="manausViewerHint">
+                        <i class="fa-solid fa-arrows-rotate"></i> Drag to rotate
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="manaus-scroll">
+
+            <!-- SECTION 1 — Hero -->
+            <section class="manaus-section manaus-hero" id="manausHero">
+                <div>
+                    <span class="manaus-hero__label">moncefpro presents</span>
+                    <h1 class="manaus-hero__title">MANAUS</h1>
+                    <p class="manaus-hero__subtitle">Tropical Fruits · Organic American Hair Protein</p>
+                    <a href="#manausStory" class="manaus-cta" id="manausDiscoverCta">
+                        Discover The Formula <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <p class="manaus-scroll-hint">Scroll to explore</p>
+                </div>
+            </section>
+
+            <div class="manaus-spacer"></div>
+
+            <!-- SECTION 2 — Product Story -->
+            <section class="manaus-section" id="manausStory">
+                <div style="width:100%">
+                    <div class="manaus-section__header">
+                        <h2>The Science of Beautiful Hair</h2>
+                        <p>American quality formulated for professional results — without compromise.</p>
+                    </div>
+                    <div class="manaus-story__grid">
+                        <article class="manaus-feature">
+                            <div class="manaus-feature__icon"><i class="fa-solid fa-flag-usa"></i></div>
+                            <h3>Made in USA</h3>
+                            <p>Manufactured to American quality standards with premium ingredients.</p>
+                        </article>
+                        <article class="manaus-feature">
+                            <div class="manaus-feature__icon"><i class="fa-solid fa-leaf"></i></div>
+                            <h3>0% Formol</h3>
+                            <p>Formaldehyde-free formula — safer for you and your clients.</p>
+                        </article>
+                        <article class="manaus-feature">
+                            <div class="manaus-feature__icon"><i class="fa-solid fa-palette"></i></div>
+                            <h3>Does Not Change Hair Color</h3>
+                            <p>Preserves your natural or treated color while restoring health.</p>
+                        </article>
+                        <article class="manaus-feature">
+                            <div class="manaus-feature__icon"><i class="fa-solid fa-users"></i></div>
+                            <h3>All Hair Types</h3>
+                            <p>Effective on straight, wavy, curly, and coily hair textures.</p>
+                        </article>
+                        <article class="manaus-feature">
+                            <div class="manaus-feature__icon"><i class="fa-solid fa-flask"></i></div>
+                            <h3>Professional Formula</h3>
+                            <p>Salon-grade protein complex trusted by professionals.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <div class="manaus-spacer"></div>
+
+            <!-- SECTION 3 — Ingredients -->
+            <section class="manaus-section manaus-ingredients" id="manausIngredients">
+                <div style="width:100%">
+                    <div class="manaus-section__header">
+                        <h2>Key Ingredients</h2>
+                        <p>Natural actives orbiting a professional protein core.</p>
+                    </div>
+                    <div class="manaus-ingredient-orbit">
+                        <div class="manaus-orbit-lines" aria-hidden="true">
+                            <svg viewBox="0 0 900 500" preserveAspectRatio="none">
+                                <path class="manaus-orbit-line" d="M120,80 Q450,250 450,250" />
+                                <path class="manaus-orbit-line" d="M780,200 Q450,250 450,250" />
+                                <path class="manaus-orbit-line" d="M200,420 Q450,250 450,250" />
+                            </svg>
+                        </div>
+                        <article class="manaus-ingredient-node manaus-ingredient-node--1">
+                            <h4>Coconut Oil</h4>
+                            <p>Deep nourishment &amp; natural shine</p>
+                        </article>
+                        <article class="manaus-ingredient-node manaus-ingredient-node--2">
+                            <h4>Linseed Extract</h4>
+                            <p>Strengthens &amp; smooths hair fiber</p>
+                        </article>
+                        <article class="manaus-ingredient-node manaus-ingredient-node--3">
+                            <h4>Avocado Oil</h4>
+                            <p>Deep repair &amp; silky softness</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4 — Formula Visualization -->
+            <section class="manaus-section manaus-formula" id="manausFormula">
+                <div style="width:100%; text-align:center">
+                    <div class="manaus-section__header">
+                        <h2>The Manaus Formula</h2>
+                        <p>Ingredients converge into one professional treatment — scroll to see the fusion.</p>
+                    </div>
+                    <div class="manaus-formula__viz" id="manausFormulaViz" aria-hidden="true"></div>
+                </div>
+            </section>
+
+            <!-- SECTION 5 — Before & After -->
+            <section class="manaus-section manaus-section--short" id="manausBeforeAfter">
+                <div class="manaus-ba">
+                    <div class="manaus-section__header">
+                        <h2>Real Results</h2>
+                        <p>Drag to compare before and after treatment results.</p>
+                    </div>
+                    <div class="manaus-ba__slider" id="manausBaSlider">
+                        <div class="manaus-ba__before" id="manausBaBefore">
+                            <span class="manaus-ba__placeholder">Before image</span>
+                        </div>
+                        <div class="manaus-ba__after" id="manausBaAfter">
+                            <span class="manaus-ba__placeholder">After image</span>
+                        </div>
+                        <div class="manaus-ba__labels">
+                            <span>Before</span>
+                            <span>After</span>
+                        </div>
+                        <div class="manaus-ba__handle" id="manausBaHandle" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6 — Social Proof -->
+            <section class="manaus-section manaus-section--short" id="manausReels">
+                <div style="width:100%">
+                    <div class="manaus-section__header">
+                        <h2>Trusted by Professionals</h2>
+                        <p>Results shared by salons &amp; stylists — add your reel images later.</p>
+                    </div>
+                    <div class="manaus-reels-wrap">
+                        <div class="manaus-reels-track" id="manausReelsTrack">
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 1</div><div class="manaus-reel-card__body"><p>@salon_result</p></div></div>
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 2</div><div class="manaus-reel-card__body"><p>@stylist_morocco</p></div></div>
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 3</div><div class="manaus-reel-card__body"><p>@hair_pro</p></div></div>
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 4</div><div class="manaus-reel-card__body"><p>@beauty_studio</p></div></div>
+                            <!-- duplicate for infinite scroll -->
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 1</div><div class="manaus-reel-card__body"><p>@salon_result</p></div></div>
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 2</div><div class="manaus-reel-card__body"><p>@stylist_morocco</p></div></div>
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 3</div><div class="manaus-reel-card__body"><p>@hair_pro</p></div></div>
+                            <div class="manaus-reel-card"><div class="manaus-reel-card__media">Reel 4</div><div class="manaus-reel-card__body"><p>@beauty_studio</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7 — Showcase -->
+            <section class="manaus-section manaus-showcase" id="manausShowcase">
+                <div>
+                    <div class="manaus-section__header">
+                        <h2>Experience MANAUS</h2>
+                        <p>Rotate the bottle — explore every detail of the formula.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL CTA -->
+            <section class="manaus-section manaus-final" id="manausFinal">
+                <h2 class="manaus-final__title">
+                    American Quality.<br><span>Professional Results.</span>
+                </h2>
+                <button type="button" class="manaus-cta" id="manausOrderBtn">
+                    Order Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

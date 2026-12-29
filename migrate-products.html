@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrate Products to Supabase</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1a202c;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .info { background: rgba(212, 165, 116, 0.1); color: #d4a574; }
+        .success { background: #c6f6d5; color: #22543d; }
+        .error { background: #fed7d7; color: #742a2a; }
+        .warning { background: #feebc8; color: #7c2d12; }
+        button {
+            background: linear-gradient(135deg, #d4a574 0%, #c8966a 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+        
+        #log {
+            background: #1a202c;
+            color: #48bb78;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .log-line {
+            margin: 5px 0;
+        }
+        .log-success { color: #48bb78; }
+        .log-error { color: #f56565; }
+        .log-info { color: #d4a574; }
+    </style>
+    <link rel="stylesheet" href="css/header-clean.css?v=4.9">
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Migrate Products to Supabase</h1>
+        
+        <div class="status info">
+            <strong>ℹ️ Instructions:</strong><br>
+            This will copy all products from products.json to your Supabase database.<br>
+            Click "Start Migration" when ready.
+        </div>
+
+        <div id="statusBox"></div>
+
+        <button id="migrateBtn" onclick="startMigration()">
+            🚀 Start Migration
+        </button>
+
+        <div id="log"></div>
+    </div>
+
+    <script src="js/supabase-config.js"></script>
+    <script>
+        let logEl = document.getElementById('log');
+        let statusBox = document.getElementById('statusBox');
+        let migrateBtn = document.getElementById('migrateBtn');
+
+        function log(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logEl.appendChild(line);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function showStatus(message, type) {
+            statusBox.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        async function startMigration() {
+            migrateBtn.disabled = true;
+            logEl.innerHTML = '';
+            log('🚀 Starting migration...', 'info');
+
+            try {
+                // Step 1: Load products from JSON
+                log('📂 Loading products from products.json...', 'info');
+                const response = await fetch('products.json');
+                const products = await response.json();
+                log(`✅ Loaded ${products.length} products from JSON`, 'success');
+
+                // Step 2: Check Supabase connection
+                log('🔌 Testing Supabase connection...', 'info');
+                const { data: testData, error: testError } = await supabase
+                    .from('products')
+                    .select('count');
+                
+                if (testError) {
+                    throw new Error('Supabase connection failed: ' + testError.message);
+                }
+                log('✅ Supabase connection successful', 'success');
+
+                // Step 3: Clear existing products (optional)
+                log('🗑️ Clearing existing products...', 'info');
+                const { error: deleteError } = await supabase
+                    .from('products')
+                    .delete()
+                    .neq('id', 0); // Delete all
+                
+                if (deleteError) {
+                    log('⚠️ Warning: Could not clear existing products: ' + deleteError.message, 'error');
+                } else {
+                    log('✅ Existing products cleared', 'success');
+                }
+
+                // Step 4: Insert products
+                log(`📥 Inserting ${products.length} products...`, 'info');
+                let successCount = 0;
+                let errorCount = 0;
+
+                for (let i = 0; i < products.length; i++) {
+                    const product = products[i];
+                    
+                    // Prepare product data
+                    const productData = {
+                        id: product.id,
+                        name: product.name,
+                        price: parseFloat(product.price),
+                        old_price: product.old_price || null,
+                        img: product.img,
+                        images: product.images || [product.img],
+                        categories: product.categories || [],
+                        description: product.description || '',
+                        features: product.features || [],
+                        brand: product.brand || 'moncefpro',
+                        warranty: product.warranty || '1 Year Warranty'
+                    };
+
+                    const { error } = await supabase
+                        .from('products')
+                        .insert([productData]);
+
+                    if (error) {
+                        log(`❌ Error inserting product ${product.id}: ${error.message}`, 'error');
+                        errorCount++;
+                    } else {
+                        successCount++;
+                        if (successCount % 10 === 0) {
+                            log(`✅ Inserted ${successCount}/${products.length} products...`, 'success');
+                        }
+                    }
+                }
+
+                // Step 5: Verify
+                log('🔍 Verifying migration...', 'info');
+                const { data: verifyData, error: verifyError } = await supabase
+                    .from('products')
+                    .select('id')
+                    .order('id');
+
+                if (verifyError) {
+                    throw new Error('Verification failed: ' + verifyError.message);
+                }
+
+
+                log(`✅ Migration complete!`, 'success');
+                log(`✅ Successfully inserted: ${successCount} products`, 'success');
+                if (errorCount > 0) {
+                    log(`⚠️ Errors: ${errorCount} products`, 'error');
+                }
+                log(`✅ Total products in database: ${verifyData.length}`, 'success');
+
+                showStatus(`
+                    <strong>✅ Migration Successful!</strong><br>
+                    ${successCount} products migrated to Supabase.<br>
+                    ${errorCount > 0 ? `⚠️ ${errorCount} errors occurred.` : ''}
+                    <br><br>
+                    <strong>Next steps:</strong><br>
+                    1. Close this page<br>
+                    2. Your website now loads products from Supabase!
+                `, 'success');
+
+            } catch (error) {
+                log(`❌ Migration failed: ${error.message}`, 'error');
+                showStatus(`
+                    <strong>❌ Migration Failed</strong><br>
+                    ${error.message}<br><br>
+                    Please check the console for details.
+                `, 'error');
+                migrateBtn.disabled = false;
+            }
+        }
+    </script>
+    <script src="js/header-component.js?v=4.1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Products Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e90ff;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-box h2 {
+            color: #1e90ff;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1e90ff;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #1e90ff;
+            box-shadow: 0 0 5px rgba(30, 144, 255, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1e90ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #1873cc;
+        }
+        
+        button.delete {
+            background: #e74c3c;
+            padding: 8px;
+            font-size: 14px;
+            width: auto;
+        }
+        
+        button.delete:hover {
+            background: #c0392b;
+        }
+        
+        .products-list {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .products-list h2 {
+            color: #1e90ff;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1e90ff;
+            padding-bottom: 10px;
+        }
+        
+        .product-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #1e90ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .product-details {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .export-section {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .export-section h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e90ff;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/header-clean.css?v=4.9">
+</head>
+<body>
+
+<div class="container">
+    <h1>📦 Add Products - Admin Panel</h1>
+    
+    <!-- Statistics -->
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="totalPrice">0</div>
+            <div class="stat-label">Total Value (DH)</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="onSaleCount">0</div>
+            <div class="stat-label">Products on Sale</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" id="lastUpdate">-</div>
+            <div class="stat-label">Last Update</div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <!-- Add Product Form -->
+        <div class="form-box">
+            <h2>➕ Add New Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product ID</label>
+                    <input type="number" id="productId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Price (DH)</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Old Price (Optional)</label>
+                    <input type="number" id="productOldPrice" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="productImg" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="haircare">Hair Care</option>
+                        <option value="makeup">Makeup</option>
+                        <option value="tools">Tools</option>
+                        <option value="skincare">Skin Care</option>
+                        <option value="autres">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription"></textarea>
+                </div>
+                
+                <button type="submit">✅ Add Product</button>
+            </form>
+        </div>
+        
+        <!-- Products List -->
+        <div class="products-list">
+            <h2>📋 Products List</h2>
+            <div id="productsList"></div>
+        </div>
+    </div>
+    
+    <!-- Export & Import -->
+    <div class="export-section">
+        <h3>💾 Export & Backup</h3>
+        <button onclick="exportToJSON()" style="background: #2e7d32; margin-bottom: 10px;">
+            📥 Export to JSON
+        </button>
+        <button onclick="clearAllProducts()" style="background: #e74c3c;">
+            🗑️ Clear All Products
+        </button>
+    </div>
+</div>
+
+<script>
+// Product Manager
+class ProductManager {
+    constructor() {
+        this.storageKey = 'allProducts';
+        this.loadProducts();
+    }
+    
+    loadProducts() {
+        const stored = localStorage.getItem(this.storageKey);
+        this.products = stored ? JSON.parse(stored) : [];
+    }
+    
+    saveProducts() {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.products));
+        localStorage.setItem('lastProductUpdate', new Date().toLocaleTimeString('en-US'));
+        this.updateStats();
+    }
+    
+    addProduct(product) {
+        this.products.push(product);
+        this.saveProducts();
+        this.displayProducts();
+    }
+    
+    deleteProduct(id) {
+        this.products = this.products.filter(p => p.id !== id);
+        this.saveProducts();
+        this.displayProducts();
+    }
+    
+    displayProducts() {
+        const container = document.getElementById('productsList');
+        container.innerHTML = '';
+        
+        if (this.products.length === 0) {
+            container.innerHTML = '<p style="color: #999; text-align: center;">No products added yet</p>';
+            return;
+        }
+        
+        this.products.forEach(product => {
+            const html = `
+                <div class="product-item">
+                    <div class="product-info">
+                        <div class="product-name">ID: ${product.id} - ${product.name}</div>
+                        <div class="product-details">
+                            Price: ${product.price} DH 
+                            ${product.old_price ? `| Old Price: ${product.old_price} DH` : ''}
+                            | Category: ${product.catetory}
+                        </div>
+                    </div>
+                    <button class="delete" onclick="manager.deleteProduct(${product.id})">
+                        🗑️ Delete
+                    </button>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+    }
+    
+    updateStats() {
+        document.getElementById('totalProducts').textContent = this.products.length;
+        document.getElementById('totalPrice').textContent = this.products.reduce((sum, p) => sum + p.price, 0).toFixed(0);
+        document.getElementById('onSaleCount').textContent = this.products.filter(p => p.old_price).length;
+        document.getElementById('lastUpdate').textContent = localStorage.getItem('lastProductUpdate') || '-';
+    }
+}
+
+const manager = new ProductManager();
+
+// Form Submit
+document.getElementById('productForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const product = {
+        id: parseInt(document.getElementById('productId').value),
+        name: document.getElementById('productName').value,
+        price: parseFloat(document.getElementById('productPrice').value),
+        old_price: document.getElementById('productOldPrice').value ? parseFloat(document.getElementById('productOldPrice').value) : null,
+        img: document.getElementById('productImg').value,
+        catetory: document.getElementById('productCategory').value,
+        description: document.getElementById('productDescription').value,
+        features: ['Original Product', 'High Quality', 'Fast Shipping'],
+        brand: 'moncefpro',
+        warranty: '1 Year',
+        images: [document.getElementById('productImg').value]
+    };
+    
+    manager.addProduct(product);
+    document.getElementById('productForm').reset();
+    alert('✅ Product added successfully!');
+});
+
+// Export to JSON
+function exportToJSON() {
+    const dataStr = JSON.stringify(manager.products, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'products.json';
+    link.click();
+    alert('✅ Products exported successfully!');
+}
+
+// Clear All
+function clearAllProducts() {
+    if (confirm('⚠️ Are you sure? This will delete ALL products!')) {
+        manager.products = [];
+        manager.saveProducts();
+        alert('✅ All products deleted');
+    }
+}
+
+// Initialize
+manager.displayProducts();
+manager.updateStats();
+</script>
+
+
+    <!-- ScrollReveal Animation Library -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script src="js/scrollreveal-init.js"></script>
+
+    <script src="js/header-component.js?v=4.1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

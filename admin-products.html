@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #d4a574;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a574 0%, #c8966a 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card-title {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+
+        .stat-card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .products-table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-box {
+            padding: 10px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 300px;
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f7fafc;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(212, 165, 116, 0.1);
+            color: #d4a574;
+            border-radius: 12px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 4px;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background: #d4a574;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f56565;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            color: #1a202c;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .categories-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 8px;
+        }
+
+        .feature-item input {
+            flex: 1;
+        }
+
+        .btn-add-feature {
+            background: #48bb78;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-remove-feature {
+            background: #f56565;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .upload-section {
+            margin-top: 12px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 2px dashed #e2e8f0;
+            text-align: center;
+        }
+
+        .upload-btn {
+            background: #48bb78;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .image-preview-container {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .preview-img-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-remove-image {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 28px;
+            height: 28px;
+            background: #f56565;
+            color: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+
+        .btn-remove-image:hover {
+            background: #e53e3e;
+            transform: scale(1.1);
+        }
+
+        /* Image Reordering Controls */
+        .preview-img-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: visible;
+        }
+
+        .image-controls {
+            position: absolute;
+            bottom: -35px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .btn-move {
+            width: 28px;
+            height: 28px;
+            background: #4a5568;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-move:hover:not(:disabled) {
+            background: #2d3748;
+            transform: scale(1.1);
+        }
+
+        .btn-move:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .main-image-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f6ad55;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .preview-img-wrapper:first-child .main-image-badge {
+            display: block;
+        }
+
+        .preview-img-wrapper:first-child {
+            border-color: #f6ad55;
+            box-shadow: 0 0 0 2px rgba(246, 173, 85, 0.3);
+        }
+
+        .preview-img-wrapper.is-processing {
+            opacity: 0.75;
+            position: relative;
+        }
+
+        .preview-img-wrapper.is-processing::after {
+            content: 'AI...';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.88);
+            font-weight: 700;
+            color: #2d3748;
+            border-radius: 8px;
+            z-index: 2;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #d4a574 0%, #c8966a 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: rgba(212, 165, 116, 0.1);
+            color: #2c5282;
+            border-left: 4px solid #d4a574;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 24px;
+            }
+
+            .tabs {
+                gap: 10px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 8px;
+            }
+
+            .tab-btn {
+                flex: 0 0 auto;
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-card-value {
+                font-size: 24px;
+            }
+
+            .dashboard-header > div {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px !important;
+            }
+
+            .dashboard-header > div .btn-primary {
+                width: 100%;
+                padding: 11px 10px;
+                font-size: 13px;
+            }
+
+            .table-header {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .table-header > div {
+                width: 100%;
+                display: flex !important;
+                flex-direction: column;
+                gap: 8px !important;
+            }
+
+            .table-header > div select,
+            .table-header > div .search-box {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            .products-table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 700px;
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                vertical-align: top;
+            }
+
+            .btn-edit,
+            .btn-delete {
+                display: block;
+                width: 100%;
+                margin: 4px 0;
+            }
+
+            .modal-content {
+                width: calc(100% - 20px);
+                margin: 12px auto;
+                padding: 16px;
+                border-radius: 10px;
+            }
+
+            .modal-header h2 {
+                font-size: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+
+            #categoriesContainer {
+                grid-template-columns: 1fr !important;
+                max-height: 260px !important;
+            }
+
+            .upload-section {
+                padding: 14px;
+            }
+
+            .image-preview-container {
+                justify-content: flex-start;
+                gap: 10px;
+            }
+
+            .preview-img-wrapper {
+                width: 92px;
+                height: 92px;
+            }
+
+            .image-controls {
+                bottom: -31px;
+            }
+
+            .btn-save {
+                padding: 12px 20px;
+                margin-top: 10px;
+            }
+
+            .admin-reels-preview-wrap {
+                padding: 14px;
+                margin-bottom: 16px;
+            }
+
+            .admin-reels-swiper .swiper-slide {
+                width: 145px;
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header > div {
+                grid-template-columns: 1fr;
+            }
+
+            .back-link {
+                margin-bottom: 12px;
+            }
+
+            .tab-btn {
+                font-size: 13px;
+            }
+
+            .admin-preview-title {
+                font-size: 1rem;
+            }
+        }
+        .tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #d4a574;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #d4a574;
+            border-radius: 2px;
+        }
+
+        .management-section {
+            display: none;
+        }
+
+        .management-section.active {
+            display: block;
+        }
+
+        .reel-thumbnail-preview {
+            width: 50px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Admin Reels Preview */
+        .admin-reels-preview-wrap {
+            margin-bottom: 30px;
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .admin-reels-swiper {
+            width: 100%;
+            padding: 20px 0;
+        }
+        .admin-reels-swiper .swiper-slide {
+            width: 180px;
+            height: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .admin-reels-swiper .swiper-slide-active {
+            transform: scale(1.1);
+        }
+        .admin-reels-swiper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .admin-preview-title {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .admin-preview-title i { color: #d4a574; }
+    </style>
+    <link rel="stylesheet" href="css/header-clean.css?v=4.9">
+</head>
+<body>
+    <div class="dashboard-container">
+        <a href="admin-orders.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-admin-tab="products" onclick="switchTab('products', this)">
+                <i class="fas fa-box"></i> Products
+            </button>
+            <button type="button" class="tab-btn" data-admin-tab="reels" onclick="switchTab('reels', this)">
+                <i class="fas fa-video"></i> Reels
+            </button>
+        </div>
+
+        <div id="products-section" class="management-section active">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-box"></i> Product Management</h1>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-primary" onclick="window.location.href='admin-content.html'" style="background: #4a5568;">
+                        <i class="fas fa-sliders-h"></i> Site Content
+                    </button>
+                    <button class="btn-primary" onclick="openAddModal()">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                    <button class="btn-primary" onclick="downloadJSON()" style="background: #48bb78;">
+                        <i class="fas fa-download"></i> Download JSON
+                    </button>
+                </div>
+            </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-title">Total Products</div>
+                <div class="stat-card-value" id="totalProducts">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Total Categories</div>
+                <div class="stat-card-value">7</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Products on Sale</div>
+                <div class="stat-card-value" id="onSaleCount">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Total Value</div>
+                <div class="stat-card-value" id="totalValue">0 DH</div>
+            </div>
+        </div>
+
+            <div class="products-table-container">
+                <div class="table-header">
+                    <h2>All Products</h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <select id="categoryFilter" onchange="filterProducts()" style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; outline: none; min-width: 150px;">
+                            <option value="">All Categories</option>
+                        </select>
+                        <input type="text" class="search-box" id="searchBox" placeholder="Search products..." onkeyup="filterProducts()">
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Categories</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="reels-section" class="management-section">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-video"></i> Reels Management</h1>
+                <button class="btn-primary" onclick="openReelModal()">
+                    <i class="fas fa-plus"></i> Add New Reel
+                </button>
+            </div>
+
+            <!-- LIVE PREVIEW SWIPER -->
+            <div class="admin-reels-preview-wrap">
+                <div class="admin-preview-title">
+                    <i class="fas fa-play-circle"></i> Live Preview (Bloom Style)
+                </div>
+                <div class="swiper admin-reels-swiper">
+                    <div class="swiper-wrapper" id="adminReelsWrapper">
+                        <!-- Preview slides will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-table-container">
+                <div class="table-header">
+                    <h2>All Reels</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thumbnail</th>
+                            <th>Handle</th>
+                            <th>Linked Product</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reelsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <!-- Existing Product Modal content -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="editingProductId" value="">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Product Name *</label>
+                        <input type="text" id="productName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price (DH) *</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Old Price (Optional)</label>
+                        <input type="number" id="productOldPrice" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Brand</label>
+                        <input type="text" id="productBrand" value="moncefpro">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stock (Quantity)</label>
+                        <input type="number" id="productStock" min="0" step="1" value="50" placeholder="50">
+                        <small style="color:#718096;">0 = Rupture de stock</small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Categories (Select Multiple) *</label>
+                        <div id="categoriesContainer" class="categories-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-height: 400px; overflow-y: auto; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <!-- Categories generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Product Image *</label>
+                        <div class="upload-section">
+                            <p style="margin-bottom: 12px; color: #718096;">Upload image or enter URL</p>
+                            <label style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 14px;background:#f0fff4;border:1px solid #c6f6d5;border-radius:8px;cursor:pointer;">
+                                <input type="checkbox" id="autoRemoveBg" checked style="width:18px;height:18px;">
+                                <span><strong>Supprimer le fond automatiquement (AI)</strong><br>
+                                <small style="color:#718096;">La première fois peut prendre 30–60s (téléchargement du modèle AI).</small></span>
+                            </label>
+                            <input type="file" id="imageFile" accept="image/*" multiple style="display: none;" onchange="previewImage()">
+                            <button type="button" class="upload-btn" onclick="document.getElementById('imageFile').click()">
+                                <i class="fas fa-images"></i> Choose Image Files
+                            </button>
+                            <button type="button" class="upload-btn" style="margin-left:8px;background:#2d3748;" onclick="processAllPreviewBackgrounds()">
+                                <i class="fas fa-wand-magic-sparkles"></i> Retirer fond (images actuelles)
+                            </button>
+                            <p style="margin: 12px 0; color: #718096;">OR</p>
+                            <input type="text" id="productImg" placeholder="Ecommerce Website/img/product/image.webp" style="margin-top: 8px;">
+                            <div id="imagePreview" class="image-preview-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea id="productDescription"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>How to Use (Instructions)</label>
+                        <textarea id="productUsage" placeholder="Enter instructions (one step per line)"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Features</label>
+                        <div class="features-list" id="featuresList">
+                            <div class="feature-item">
+                                <input type="text" class="feature-input" placeholder="Feature 1" value="Produit original importé">
+                                <button type="button" class="btn-remove-feature" onclick="removeFeature(this)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add-feature" onclick="addFeature()">
+                            <i class="fas fa-plus"></i> Add Feature
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Warranty</label>
+                        <input type="text" id="productWarranty" value="1 Year Warranty">
+                    </div>
+                </div>
+
+                <input type="hidden" id="editingProductId">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i> Save Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- REEL MODAL -->
+    <div id="reelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="reelModalTitle">Add New Reel</h2>
+                <span class="close-modal" onclick="closeReelModal()">&times;</span>
+            </div>
+
+            <form id="reelForm" onsubmit="saveReel(event)">
+                <input type="hidden" id="editingReelId" value="">
+                <input type="hidden" id="reelSrcFinal" value="">
+
+                <div class="form-grid">
+                    <!-- Video Upload Section -->
+                    <div class="form-group full-width">
+                        <label>Video *</label>
+                        <!-- Tab Toggle -->
+                        <div style="display:flex; gap:8px; margin-bottom:12px;">
+                            <button type="button" id="videoTabLocal" onclick="switchVideoTab('local')"
+                                style="flex:1; padding:10px; border:2px solid #d4a574; border-radius:8px; background:#d4a574; color:white; font-weight:600; cursor:pointer;">
+                                <i class="fas fa-upload"></i> Upload Local File
+                            </button>
+                            <button type="button" id="videoTabUrl" onclick="switchVideoTab('url')"
+                                style="flex:1; padding:10px; border:2px solid #e2e8f0; border-radius:8px; background:white; color:#718096; font-weight:600; cursor:pointer;">
+                                <i class="fas fa-link"></i> External URL
+                            </button>
+                        </div>
+
+                        <!-- Local Upload Panel -->
+                        <div id="videoPanelLocal">
+                            <input type="file" id="reelVideoFile" accept="video/*" style="display:none;" onchange="previewReelVideo()">
+                            <div onclick="document.getElementById('reelVideoFile').click()"
+                                style="border:2px dashed #d4a574; border-radius:10px; padding:30px; text-align:center; cursor:pointer; color:#d4a574; transition:0.2s"
+                                onmouseover="this.style.background='#fff9f5'" onmouseout="this.style.background='white'">
+                                <i class="fas fa-cloud-upload-alt" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                                Click to choose a video file (MP4, WebM...)
+                            </div>
+                            <div id="reelVideoLocalPreview" style="margin-top:12px;"></div>
+                        </div>
+
+                        <!-- External URL Panel -->
+                        <div id="videoPanelUrl" style="display:none;">
+                            <input type="text" id="reelSrcUrl" placeholder="https://example.com/video.mp4"
+                                style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;"
+                                oninput="updateReelSrcFromUrl()">
+                        </div>
+                    </div>
+
+                    <!-- Handle -->
+                    <div class="form-group">
+                        <label>Handle (Username)</label>
+                        <input type="text" id="reelHandle" placeholder="@username">
+                    </div>
+
+                    <!-- Linked Product (auto-loads product image) -->
+                    <div class="form-group">
+                        <label>Linked Product *</label>
+                        <select id="reelProductId" required
+                            style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:8px;"
+                            onchange="onReelProductChange()">
+                            <option value="">Select a product...</option>
+                        </select>
+                    </div>
+
+                    <!-- Product Image Preview (auto-filled) -->
+                    <div class="form-group full-width" id="reelProductImgPreviewWrap" style="display:none;">
+                        <label>Product Image (auto-loaded from product)</label>
+                        <div style="display:flex; align-items:center; gap:16px; padding:12px; background:#f9f9f9; border-radius:10px; border:1px solid #e2e8f0;">
+                            <img id="reelProductImgPreview" src="" alt="Product"
+                                style="width:70px; height:70px; object-fit:cover; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div>
+                                <div id="reelProductNamePreview" style="font-weight:600; color:#2d3748;"></div>
+                                <div id="reelProductPricePreview" style="color:#d4a574; font-size:13px; margin-top:4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn-save" id="reelSaveBtn" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Reel
+                    </button>
+                    <button type="button" class="btn-delete" onclick="clearReelVideo()" style="flex: 0 0 50px; background: #feb2b2; color: #c53030;">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase Integration -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin-bg-removal.js?v=1.0"></script>
+    <script>
+        let products = [];
+        let editingId = null;
+
+        // Load products from Supabase
+        async function loadProducts() {
+            try {
+                // Wait for supabaseClient to be available
+                if (typeof supabaseClient === 'undefined') {
+                    console.warn('⏳ Supabase client not ready, retrying...');
+                    setTimeout(loadProducts, 200);
+                    return;
+                }
+
+                console.log('📡 Loading products from Supabase...');
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('id', { ascending: true });
+                
+                if (error) throw error;
+                
+                products = data || [];
+                displayProducts();
+                updateStats();
+                console.log('✅ Products loaded:', products.length);
+            } catch (error) {
+                console.error('❌ Error loading products:', error);
+                alert('Error loading products: ' + error.message + '\n\nPlease check the console for details.');
+            }
+        }
+
+        let newUploadFiles = []; // Global array to store cumulative uploads
+
+        function shouldAutoRemoveBg() {
+            const el = document.getElementById('autoRemoveBg');
+            return el ? el.checked : false;
+        }
+
+        async function urlToFile(url) {
+            const res = await fetch(url, { mode: 'cors' });
+            if (!res.ok) throw new Error('Could not load image from URL.');
+            const blob = await res.blob();
+            const name = (url.split('/').pop() || 'product').split('?')[0] || 'product.jpg';
+            return new File([blob], name, { type: blob.type || 'image/jpeg' });
+        }
+
+        async function ensureWrapperFile(wrapper) {
+            if (wrapper.filePayload) return wrapper.filePayload;
+            const img = wrapper.querySelector('.preview-img');
+            if (!img || !img.src) return null;
+            if (img.src.startsWith('http')) {
+                wrapper.filePayload = await urlToFile(img.src);
+                return wrapper.filePayload;
+            }
+            if (img.src.startsWith('blob:')) {
+                const res = await fetch(img.src);
+                const blob = await res.blob();
+                wrapper.filePayload = new File([blob], 'product.jpg', { type: blob.type || 'image/jpeg' });
+                return wrapper.filePayload;
+            }
+            return null;
+        }
+
+        async function processWrapperBackground(wrapper) {
+            if (!wrapper || wrapper.dataset.bgProcessed === '1') return;
+            if (!window.AdminBgRemoval) {
+                alert('Background removal module not loaded. Refresh the page.');
+                return;
+            }
+
+            wrapper.classList.add('is-processing');
+            try {
+                const sourceFile = await ensureWrapperFile(wrapper);
+                if (!sourceFile) return;
+
+                const processed = await window.AdminBgRemoval.processFile(sourceFile, { whiteBackground: true });
+                wrapper.filePayload = processed;
+                wrapper.dataset.bgProcessed = '1';
+                const img = wrapper.querySelector('.preview-img');
+                if (img) img.src = URL.createObjectURL(processed);
+            } catch (err) {
+                console.error(err);
+                alert('Background removal failed: ' + err.message);
+            } finally {
+                wrapper.classList.remove('is-processing');
+            }
+        }
+
+        async function processAllPreviewBackgrounds() {
+            const wrappers = document.querySelectorAll('.preview-img-wrapper');
+            if (!wrappers.length) {
+                alert('Add images first.');
+                return;
+            }
+            let processedCount = 0;
+            for (const wrapper of wrappers) {
+                await processWrapperBackground(wrapper);
+                if (wrapper.dataset.bgProcessed === '1') processedCount++;
+            }
+            alert(processedCount ? 'Background removal finished.' : 'No images could be processed.');
+        }
+
+        // Preview uploaded images
+        async function previewImage() {
+            const fileInput = document.getElementById('imageFile');
+            const files = fileInput.files;
+            const preview = document.getElementById('imagePreview');
+
+            if (!files || files.length === 0) return;
+
+            for (const file of Array.from(files)) {
+                const wrapper = createImagePreviewElement(URL.createObjectURL(file));
+                wrapper.filePayload = file;
+                preview.appendChild(wrapper);
+                updateMainImageIndicator();
+
+                if (shouldAutoRemoveBg()) {
+                    await processWrapperBackground(wrapper);
+                }
+            }
+
+            fileInput.value = '';
+        }
+
+        // Create the preview DOM element with controls
+        function createImagePreviewElement(src) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'preview-img-wrapper';
+            
+            wrapper.innerHTML = `
+                <div class="main-image-badge"><i class="fas fa-star"></i> MAIN</div>
+                <img src="${src}" class="preview-img">
+                <button type="button" class="btn-remove-image" title="Remove">&times;</button>
+                <div class="image-controls">
+                    <button type="button" class="btn-move btn-move-left" title="Move Left"><i class="fas fa-chevron-left"></i></button>
+                    <button type="button" class="btn-move btn-move-right" title="Move Right"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            `;
+
+            // Setup listeners
+            wrapper.querySelector('.btn-remove-image').onclick = () => {
+                wrapper.remove();
+                updateMainImageIndicator();
+            };
+
+            wrapper.querySelector('.btn-move-left').onclick = () => {
+                const prev = wrapper.previousElementSibling;
+                if (prev) {
+                    wrapper.parentNode.insertBefore(wrapper, prev);
+                    updateMainImageIndicator();
+                }
+            };
+
+            wrapper.querySelector('.btn-move-right').onclick = () => {
+                const next = wrapper.nextElementSibling;
+                if (next) {
+                    wrapper.parentNode.insertBefore(next, wrapper);
+                    updateMainImageIndicator();
+                }
+            };
+
+            return wrapper;
+        }
+
+        function updateMainImageIndicator() {
+            const preview = document.getElementById('imagePreview');
+            const wrappers = preview.querySelectorAll('.preview-img-wrapper');
+            
+            wrappers.forEach((w, index) => {
+                const leftBtn = w.querySelector('.btn-move-left');
+                const rightBtn = w.querySelector('.btn-move-right');
+                
+                if (leftBtn) leftBtn.disabled = (index === 0);
+                if (rightBtn) rightBtn.disabled = (index === wrappers.length - 1);
+            });
+
+            // Update manual URL input with the FIRST image if it's external
+            const firstImg = preview.querySelector('.preview-img');
+            if (firstImg && firstImg.src.startsWith('http')) {
+                document.getElementById('productImg').value = firstImg.src;
+            }
+        }
+
+        // Save Product (Add/Edit)
+        async function saveProduct(event) {
+            event.preventDefault();
+            
+            try {
+                // Wait for supabaseClient
+                if (typeof supabaseClient === 'undefined') {
+                    alert('Database not ready. Please wait a moment and try again.');
+                    return;
+                }
+
+                // Show loading
+                const submitBtn = event.target.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+                // Get form values
+                const name = document.getElementById('productName').value;
+                const price = parseFloat(document.getElementById('productPrice').value);
+                const oldPrice = document.getElementById('productOldPrice').value ? parseFloat(document.getElementById('productOldPrice').value) : null;
+                const brand = document.getElementById('productBrand').value;
+                const description = document.getElementById('productDescription').value;
+                const usage = document.getElementById('productUsage').value;
+                const warranty = document.getElementById('productWarranty').value;
+
+                // Get selected categories
+                const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+                    .map(cb => cb.value);
+
+                if (selectedCategories.length === 0) {
+                    alert('Please select at least one category');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                    return;
+                }
+
+                // Get features
+                const features = Array.from(document.querySelectorAll('.feature-input'))
+                    .map(input => input.value)
+                    .filter(val => val.trim() !== '');
+
+                // Handle Multiple Images - ORDER BASED ON DOM
+                let finalImages = [];
+                const previewWrappers = document.querySelectorAll('.preview-img-wrapper');
+                
+                if (previewWrappers.length > 0) {
+                    for (const wrapper of previewWrappers) {
+                        const img = wrapper.querySelector('.preview-img');
+                        
+                        if (wrapper.filePayload) {
+                            submitBtn.innerHTML = `<i class="fa-solid fa-upload fa-spin"></i> Uploading Image...`;
+                            let file = wrapper.filePayload;
+
+                            if (shouldAutoRemoveBg() && wrapper.dataset.bgProcessed !== '1') {
+                                if (!window.AdminBgRemoval) {
+                                    throw new Error('Background removal module not loaded. Refresh the page.');
+                                }
+                                submitBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles fa-spin"></i> Removing background...`;
+                                file = await window.AdminBgRemoval.processFile(file, { whiteBackground: true });
+                                wrapper.filePayload = file;
+                                wrapper.dataset.bgProcessed = '1';
+                            }
+
+                            const fileExt = file.name.split('.').pop() || 'webp';
+                            const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+                            const filePath = `products/${fileName}`;
+
+                            const { error: uploadError } = await supabaseClient.storage
+                                .from('product-images')
+                                .upload(filePath, file, { cacheControl: '3600', upsert: false });
+
+                            if (uploadError) throw new Error('Upload failed: ' + uploadError.message);
+
+                            const { data: { publicUrl } } = supabaseClient.storage
+                                .from('product-images')
+                                .getPublicUrl(filePath);
+                            
+                            finalImages.push(publicUrl);
+                        } else if (img && img.src.startsWith('http')) {
+                            // Keep Existing Remote URL
+                            finalImages.push(img.src);
+                        }
+                    }
+                }
+
+                // 3. Fallback to input URL if manual entry and no images found
+                const manualUrl = document.getElementById('productImg').value;
+                if (finalImages.length === 0 && manualUrl) {
+                    // VALIDATION: Reject local paths
+                    const localPathPattern = /^[a-zA-Z]:\\|^file:|^blob:/;
+                    if (localPathPattern.test(manualUrl)) {
+                        alert('❌ ERROR: Local file paths (like C:\\... or file://...) will NOT work on other devices.\n\nPlease use the "Choose Image Files" button to upload the image properly.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                        return;
+                    }
+                    finalImages.push(manualUrl);
+                }
+
+                if (finalImages.length === 0) {
+                    alert('Please provide at least one product image.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                    return;
+                }
+
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving product...';
+
+                // Prepare product data
+                const stockVal = document.getElementById('productStock').value;
+                const productData = {
+                    name: name,
+                    price: price,
+                    old_price: oldPrice,
+                    brand: brand,
+                    stock: stockVal === '' ? 50 : parseInt(stockVal, 10),
+                    img: finalImages[0], // Main Image
+                    images: finalImages,  // All Images
+                    categories: selectedCategories,
+                    description: description,
+                    usage: usage ? usage.split('\n').filter(line => line.trim()) : [],
+                    features: features,
+                    warranty: warranty
+                };
+
+                // Check if editing or adding
+                const editingId = document.getElementById('editingProductId').value;
+
+                if (editingId) {
+                    // Update existing product
+                    const { error } = await supabaseClient
+                        .from('products')
+                        .update(productData)
+                        .eq('id', editingId);
+
+                    if (error) throw error;
+                    alert('✅ Product updated successfully!');
+                } else {
+                    // Add new product
+                    const { error } = await supabaseClient
+                        .from('products')
+                        .insert([productData]);
+
+                    if (error) throw error;
+                    alert('✅ Product added successfully!');
+                }
+
+                // Reload products and close modal
+                await loadProducts();
+                closeModal();
+
+            } catch (error) {
+                console.error('Error saving product:', error);
+                alert('❌ Error: ' + error.message);
+                
+                // Re-enable button
+                const submitBtn = event.target.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-save"></i> Save Product';
+                }
+            }
+        }
+
+        // Display products in table
+        function displayProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+
+            let filteredProducts = products || [];
+            
+            // Search filter
+            const searchBox = document.getElementById('searchBox');
+            if (searchBox) {
+                const searchTerm = searchBox.value.toLowerCase();
+                if (searchTerm) {
+                    filteredProducts = filteredProducts.filter(p => p.name && p.name.toLowerCase().includes(searchTerm));
+                }
+            }
+
+            if (filteredProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #718096;">No products found. Add your first product!</td></tr>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${product.id}</td>
+                    <td><img src="${product.img}" class="product-img" alt="${product.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/60?text=No+Img'"></td>
+                    <td>${product.name}</td>
+                    <td>${product.price} DH ${product.old_price ? `<br><small style="text-decoration: line-through;">${product.old_price} DH</small>` : ''}</td>
+                    <td>${(product.categories || []).map(cat => `<span class="category-badge">${cat}</span>`).join('')}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editProduct(${product.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn-delete" onclick="deleteProduct(${product.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                tbody.innerHTML += tr.outerHTML;
+            });
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('onSaleCount').textContent = products.filter(p => p.old_price).length;
+            const totalValue = products.reduce((sum, p) => sum + parseFloat(p.price || 0), 0);
+            document.getElementById('totalValue').textContent = totalValue.toFixed(0) + ' DH';
+        }
+
+        // Filter products
+        function filterProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+
+            let filteredProducts = products || [];
+            
+            // Search filter
+            const searchBox = document.getElementById('searchBox');
+            if (searchBox) {
+                const searchTerm = searchBox.value.toLowerCase();
+                if (searchTerm) {
+                    filteredProducts = filteredProducts.filter(p => p.name && p.name.toLowerCase().includes(searchTerm));
+                }
+            }
+            
+            // Category Filter
+            const categorySelect = document.getElementById('categoryFilter');
+            if (categorySelect && categorySelect.value) {
+                const selectedCat = categorySelect.value;
+                filteredProducts = filteredProducts.filter(p => {
+                    return p.categories && Array.isArray(p.categories) && p.categories.includes(selectedCat);
+                });
+            }
+
+            if (filteredProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #718096;">No products found matching criteria.</td></tr>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${product.id}</td>
+                    <td><img src="${product.img}" class="product-img" alt="${product.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/60?text=No+Img'"></td>
+                    <td>${product.name}</td>
+                    <td>${product.price} DH ${product.old_price ? `<br><small style="text-decoration: line-through;">${product.old_price} DH</small>` : ''}</td>
+                    <td>${(product.categories || []).map(cat => `<span class="category-badge">${cat}</span>`).join('')}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editProduct(${product.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn-delete" onclick="deleteProduct(${product.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                tbody.innerHTML += tr.outerHTML;
+            });
+        }
+        
+        // Category Data Structure
+        const productCategories = {
+            "Hair Care": ["Shampoo", "Hair Masks", "Serums & Oils", "Hair Coloring", "Styling Products"],
+            "Skin Care": ["Cleansers", "Moisturizers", "Sunscreens", "Serums", "Face Masks"],
+            "Makeup & Cosmetics": ["Face", "Eyes", "Lips", "Tools & Brushes"],
+            "Shaving & Grooming": ["Clippers & Trimmers", "Razors & Blades", "Aftershave", "Barber Capes & Accessories", "Cutting Tools"],
+            "Body Care": ["Body Lotions", "Scrubs & Exfoliators", "Deodorants", "Soaps & Gels"],
+            "Beauty Accessories": ["Hair Accessories", "Beauty Tools", "Organizers"],
+            "Organic & Natural": ["Organic Skin Care", "Natural Hair Care"],
+            "Offers & Bundles": ["Best Sellers", "Bundles", "Promotions"]
+        };
+
+        // Render Categories
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (const [mainCat, subCats] of Object.entries(productCategories)) {
+                const group = document.createElement('div');
+                group.className = 'category-group';
+                group.style.marginBottom = '15px';
+                
+                // Main Category Header
+                const header = document.createElement('h5');
+                header.textContent = mainCat;
+                header.style.marginBottom = '8px';
+                header.style.color = '#2d3748';
+                header.style.borderBottom = '1px solid #edf2f7';
+                header.style.paddingBottom = '4px';
+                group.appendChild(header);
+
+                // Main Category Checkbox (Optional: allow selecting main category itself)
+                const mainWrapper = document.createElement('div');
+                mainWrapper.className = 'checkbox-item';
+                mainWrapper.style.marginBottom = '5px';
+                mainWrapper.style.fontWeight = 'bold';
+                mainWrapper.innerHTML = `
+                    <input type="checkbox" name="category" value="${mainCat}" id="cat_${mainCat.replace(/\s+/g, '')}">
+                    <label for="cat_${mainCat.replace(/\s+/g, '')}">Select All / General</label>
+                `;
+                // group.appendChild(mainWrapper); // Keeping it simple: user selects subcats, or Main if general.
+
+                // Subcategories
+                subCats.forEach(sub => {
+                    const item = document.createElement('div');
+                    item.className = 'checkbox-item';
+                    item.style.marginLeft = '10px';
+                    item.style.marginBottom = '4px';
+                    
+                    const value = sub; // Just the subcategory name? Or "Main - Sub"? simpler is just "Sub" for search.
+                    // But duplicates? e.g. "Serums" in Hair and Skin.
+                    // To be safe, we might want unique values. 
+                    // But filterUsually matches text. 
+                    // Let's use just the name, but users should be careful.
+                    // Actually, "Serums" appears in both.
+                    // If I select "Serums", does it mean Hair or Skin?
+                    // Better to store "Hair Serums" or just "Serums"?
+                    // User list: "Serums & Oils" (Hair) vs "Serums" (Skin). They are distinct.
+                    
+                    item.innerHTML = `
+                        <input type="checkbox" name="category" value="${sub}" id="cat_${sub.replace(/\s+/g, '')}">
+                        <label for="cat_${sub.replace(/\s+/g, '')}">${sub}</label>
+                    `;
+                    group.appendChild(item);
+                });
+
+                // Also allow selecting the MAIN category as a tag? 
+                // Useful for "Show all Hair Care".
+                const mainItem = document.createElement('div');
+                mainItem.className = 'checkbox-item';
+                mainItem.style.fontWeight = '600';
+                mainItem.style.color = '#4a5568';
+                mainItem.innerHTML = `
+                    <input type="checkbox" name="category" value="${mainCat}" id="cat_main_${mainCat.replace(/\s+/g, '')}">
+                    <label for="cat_main_${mainCat.replace(/\s+/g, '')}">${mainCat} (Main)</label>
+                `;
+                // Add to Filter Dropdown if exists
+                const filterSelect = document.getElementById('categoryFilter');
+                if (filterSelect) {
+                     const optGroup = document.createElement('optgroup');
+                     optGroup.label = mainCat;
+                     
+                     // Add Main Category as option
+                     const mainOption = document.createElement('option');
+                     mainOption.value = mainCat;
+                     mainOption.textContent = mainCat;
+                     optGroup.appendChild(mainOption);
+                     
+                     subCats.forEach(sub => {
+                         const option = document.createElement('option');
+                         option.value = sub;
+                         option.textContent = sub;
+                         optGroup.appendChild(option);
+                     });
+                     
+                     filterSelect.appendChild(optGroup);
+                }
+
+                container.appendChild(group);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+             renderCategories();
+             // loadProducts calling displayProducts...
+             // ...
+        });
+
+        // Open add modal
+        function openAddModal() {
+            editingId = null;
+            newUploadFiles = []; 
+            document.getElementById('modalTitle').textContent = 'Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            
+            // Ensure categories are rendered
+            const container = document.getElementById('categoriesContainer');
+            if (container && container.children.length === 0) {
+                 renderCategories();
+            }
+            
+            // Uncheck all dynamic inputs
+            if(container) {
+                container.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            }
+            
+            document.getElementById('featuresList').innerHTML = `
+                <div class="feature-item">
+                    <input type="text" class="feature-input" placeholder="Feature 1" value="Produit original importé">
+                    <button type="button" class="btn-remove-feature" onclick="removeFeature(this)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        // Edit product
+        function editProduct(id) {
+            newUploadFiles = []; // Reset
+            resetSaveButton(); // Ensure button is fresh
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('editingProductId').value = id; // CRITICAL FIX: Set hidden ID
+            document.getElementById('modalTitle').textContent = 'Edit Product';
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productOldPrice').value = product.old_price || '';
+            document.getElementById('productBrand').value = product.brand || 'moncefpro';
+            document.getElementById('productStock').value = product.stock !== undefined && product.stock !== null ? product.stock : 50;
+            document.getElementById('productImg').value = product.img;
+            document.getElementById('productDescription').value = product.description || '';
+            document.getElementById('productUsage').value = product.usage ? (Array.isArray(product.usage) ? product.usage.join('\n') : product.usage) : ''; 
+            document.getElementById('productWarranty').value = product.warranty || '1 Year Warranty';
+            
+            // Display existing images
+            const imagePreview = document.getElementById('imagePreview');
+            imagePreview.innerHTML = '';
+            
+            // Normalize to array
+            const existingImages = product.images && product.images.length > 0 ? product.images : (product.img ? [product.img] : []);
+
+            existingImages.forEach(imgUrl => {
+                const wrapper = createImagePreviewElement(imgUrl);
+                imagePreview.appendChild(wrapper);
+            });
+            updateMainImageIndicator();
+            // Populate categories
+            const container = document.getElementById('categoriesContainer');
+            if (container) {
+                // Reset first
+                container.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                
+                // Check matching
+                if (product.categories) {
+                    product.categories.forEach(cat => {
+                        // Try to find by value
+                        const checkbox = container.querySelector(`input[value="${cat}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+            
+            const featuresList = document.getElementById('featuresList');
+            featuresList.innerHTML = '';
+            (product.features || []).forEach(feature => {
+                featuresList.innerHTML += `
+                    <div class="feature-item">
+                        <input type="text" class="feature-input" value="${feature}">
+                        <button type="button" class="btn-remove-feature" onclick="removeFeature(this)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Add feature
+        function addFeature() {
+            const featuresList = document.getElementById('featuresList');
+            const featureNum = featuresList.children.length + 1;
+            featuresList.innerHTML += `
+                <div class="feature-item">
+                    <input type="text" class="feature-input" placeholder="Feature ${featureNum}">
+                    <button type="button" class="btn-remove-feature" onclick="removeFeature(this)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        // Remove feature
+        function removeFeature(btn) {
+            if (document.querySelectorAll('.feature-item').length > 1) {
+                btn.parentElement.remove();
+            }
+        }
+
+        // Delete product from Supabase
+        async function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('products')
+                        .delete()
+                        .eq('id', id);
+
+                    if (error) throw error; // Handle Supabase error
+
+                    await loadProducts();
+                    alert('✅ Product deleted!');
+                } catch (error) {
+                    console.error('Error deleting:', error);
+                    alert('❌ Error deleting product: ' + error.message);
+                }
+            }
+        }
+
+        // Reset Save Button
+        function resetSaveButton() {
+            const btn = document.querySelector('.btn-save');
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-save"></i> Save Product';
+                btn.disabled = false;
+            }
+        }
+
+        // Open modal for adding new product
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Product';
+            document.getElementById('editingProductId').value = '';
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            newUploadFiles = [];
+            resetSaveButton(); // Ensure button is fresh
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            newUploadFiles = [];
+            resetSaveButton(); // Reset button on close
+        }
+
+        // Render categories with Hierarchy
+        function renderCategories() {
+            const categoriesContainer = document.getElementById('categoriesContainer');
+            if (!categoriesContainer) return;
+
+            // Structure matched from js/products-redesign.js
+            const categoryStructure = {
+                'Hair Care': ['Shampoo', 'Hair Masks', 'Serums & Oils', 'Hair Coloring', 'Styling Products'],
+                'Skin Care': ['Cleansers', 'Moisturizers', 'Sunscreens', 'Serums', 'Face Masks'],
+                'Makeup': ['Face', 'Eyes', 'Lips', 'Tools & Brushes'],
+                'Barber & Grooming': ['Clippers', 'Razors', 'Aftershave', 'Accessories', 'Cutting Tools'],
+                'Body Care': ['Lotions', 'Scrubs', 'Deodorants', 'Soaps'],
+                'Accessories': ['Hair Acc.', 'Tools', 'Organizers'],
+                'Special': ['Top 10 Offers', 'Organic & Natural'] // Extras
+            };
+
+            let html = '';
+
+            for (const [mainCat, subCats] of Object.entries(categoryStructure)) {
+                html += `
+                    <div class="category-group" style="margin-bottom: 15px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px;">
+                        <label style="font-weight: 700; color: #2d3748; display: block; margin-bottom: 8px;">
+                            <input type="checkbox" name="category" value="${mainCat}" style="margin-right: 5px;">
+                            ${mainCat}
+                        </label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding-left: 20px;">
+                            ${subCats.map(sub => `
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4a5568; cursor: pointer;">
+                                    <input type="checkbox" name="category" value="${sub}">
+                                    ${sub}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            categoriesContainer.innerHTML = html;
+        }
+
+        // Add feature input
+        function addFeature() {
+            const container = document.getElementById('featuresContainer');
+            const newFeature = document.createElement('div');
+            newFeature.className = 'feature-item';
+            newFeature.innerHTML = `
+                <input type="text" class="feature-input" placeholder="Enter feature">
+                <button type="button" class="btn-remove-feature" onclick="removeFeature(this)">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(newFeature);
+        }
+
+        // Remove feature input
+        function removeFeature(button) {
+            button.closest('.feature-item').remove();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // TAB SWITCHING (pass `this` from onclick, or omit for programmatic open e.g. #reels)
+        function switchTab(tab, clickedBtn) {
+            document.querySelectorAll('.management-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+
+            const section = document.getElementById(tab + '-section');
+            if (section) section.classList.add('active');
+
+            const btn = clickedBtn || document.querySelector(`.tabs .tab-btn[data-admin-tab="${tab}"]`);
+            if (btn) btn.classList.add('active');
+
+            if (tab === 'reels') {
+                loadReels();
+            }
+        }
+
+        // REELS MANAGEMENT LOGIC
+        let reels = [];
+        let selectedReelVideoFile = null;
+        let selectedReelObjectUrl = null;
+
+        async function loadReels() {
+            try {
+                if (typeof supabaseClient === 'undefined') return;
+
+                // Load products first to populate the dropdown
+                await loadProducts(); 
+                populateReelProductDropdown();
+
+                const { data, error } = await supabaseClient
+                    .from('reels')
+                    .select('*, products(name)')
+                    .order('created_at', { ascending: false });
+                
+                if (error) throw error;
+                reels = data || [];
+                displayReels();
+            } catch (error) {
+                console.error('Error loading reels:', error);
+            }
+        }
+
+        function populateReelProductDropdown() {
+            const dropdown = document.getElementById('reelProductId');
+            if (!dropdown) return;
+            
+            dropdown.innerHTML = '<option value="">Select a product...</option>';
+            products.forEach(p => {
+                dropdown.innerHTML += `<option value="${p.id}">${p.name} (ID: ${p.id})</option>`;
+            });
+        }
+
+        let adminSwiper;
+
+        function displayReels() {
+            const tbody = document.getElementById('reelsTableBody');
+            const adminWrapper = document.getElementById('adminReelsWrapper');
+            if (!tbody || !adminWrapper) return;
+
+            tbody.innerHTML = '';
+            adminWrapper.innerHTML = '';
+
+            if (reels.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: #718096;">No reels found.</td></tr>';
+                adminWrapper.innerHTML = '<div class="swiper-slide" style="background: #333; display: flex; align-items: center; justify-content: center; color: #666;">No reels</div>';
+                return;
+            }
+
+            reels.forEach(reel => {
+                // Table Row
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${reel.poster}" class="reel-thumbnail-preview" alt="Thumbnail"></td>
+                    <td>${reel.handle || '@yalmia'}</td>
+                    <td>${reel.products ? reel.products.name : 'Unknown Product'}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editReel(${reel.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete" onclick="deleteReel(${reel.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Admin Swiper Slide
+                const slide = document.createElement('div');
+                slide.className = 'swiper-slide';
+                slide.innerHTML = `<video src="${reel.src}" muted playsinline loop></video>`;
+                adminWrapper.appendChild(slide);
+            });
+
+            initAdminReelsSwiper();
+        }
+
+        function initAdminReelsSwiper() {
+            if (adminSwiper) {
+                adminSwiper.destroy(true, true);
+            }
+
+            adminSwiper = new Swiper('.admin-reels-swiper', {
+                effect: 'coverflow',
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                coverflowEffect: {
+                    rotate: 0,
+                    stretch: 0,
+                    depth: 100,
+                    modifier: 2,
+                    slideShadows: true,
+                },
+                loop: reels.length > 2,
+                autoplay: {
+                    delay: 6000,
+                    disableOnInteraction: false,
+                },
+                on: {
+                    slideChangeTransitionEnd: function() {
+                        // Stop all admin videos
+                        document.querySelectorAll('.admin-reels-swiper video').forEach(v => {
+                            v.pause();
+                            v.currentTime = 0;
+                        });
+
+                        // Play active one
+                        const activeSlide = this.slides[this.activeIndex];
+                        const video = activeSlide ? activeSlide.querySelector('video') : null;
+                        if (video) {
+                            video.play().catch(e => console.log('Autoplay blocked'));
+                        }
+                    }
+                }
+            });
+        }
+
+        function openReelModal() {
+            document.getElementById('reelModalTitle').textContent = 'Add New Reel';
+            document.getElementById('editingReelId').value = '';
+            document.getElementById('reelSrcFinal').value = '';
+            document.getElementById('reelForm').reset();
+            document.getElementById('reelVideoLocalPreview').innerHTML = '';
+            document.getElementById('reelProductImgPreviewWrap').style.display = 'none';
+            selectedReelVideoFile = null;
+            if (selectedReelObjectUrl) {
+                URL.revokeObjectURL(selectedReelObjectUrl);
+                selectedReelObjectUrl = null;
+            }
+            switchVideoTab('local');
+            populateReelProductDropdown();
+            document.getElementById('reelModal').style.display = 'block';
+        }
+
+        function closeReelModal() {
+            document.getElementById('reelModal').style.display = 'none';
+        }
+
+        // Switch between Local File and URL video tabs
+        function switchVideoTab(tab) {
+            const localBtn = document.getElementById('videoTabLocal');
+            const urlBtn = document.getElementById('videoTabUrl');
+            const localPanel = document.getElementById('videoPanelLocal');
+            const urlPanel = document.getElementById('videoPanelUrl');
+
+            if (tab === 'local') {
+                localBtn.style.background = '#d4a574';
+                localBtn.style.color = 'white';
+                localBtn.style.borderColor = '#d4a574';
+                urlBtn.style.background = 'white';
+                urlBtn.style.color = '#718096';
+                urlBtn.style.borderColor = '#e2e8f0';
+                localPanel.style.display = 'block';
+                urlPanel.style.display = 'none';
+            } else {
+                urlBtn.style.background = '#d4a574';
+                urlBtn.style.color = 'white';
+                urlBtn.style.borderColor = '#d4a574';
+                localBtn.style.background = 'white';
+                localBtn.style.color = '#718096';
+                localBtn.style.borderColor = '#e2e8f0';
+                localPanel.style.display = 'none';
+                urlPanel.style.display = 'block';
+            }
+        }
+
+        // Preview local video file (actual upload happens on save)
+        function previewReelVideo() {
+            const file = document.getElementById('reelVideoFile').files[0];
+            const preview = document.getElementById('reelVideoLocalPreview');
+            if (!file) return;
+
+            if (selectedReelObjectUrl) {
+                URL.revokeObjectURL(selectedReelObjectUrl);
+            }
+
+            selectedReelVideoFile = file;
+            selectedReelObjectUrl = URL.createObjectURL(file);
+            preview.innerHTML = `
+                <video src="${selectedReelObjectUrl}" controls style="width:100%; max-height:200px; border-radius:10px; margin-top:8px; background:#000;"></video>
+                <p style="font-size:13px; color:#718096; margin-top:6px;">📁 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</p>
+            `;
+
+            // Keep hidden field empty for local mode; we'll upload on save
+            document.getElementById('reelSrcFinal').value = '';
+        }
+
+        // Update src from URL input
+        function updateReelSrcFromUrl() {
+            const url = document.getElementById('reelSrcUrl').value.trim();
+            document.getElementById('reelSrcFinal').value = url;
+            if (url) {
+                document.getElementById('reelVideoLocalPreview').innerHTML = `
+                    <video src="${url}" controls style="width:100%; max-height:200px; border-radius:10px; margin-top:8px; background:#000;"></video>
+                `;
+            }
+        }
+
+        // Clear/Reset video selection in modal
+        function clearReelVideo() {
+            document.getElementById('reelVideoFile').value = '';
+            document.getElementById('reelSrcUrl').value = '';
+            document.getElementById('reelSrcFinal').value = '';
+            document.getElementById('reelVideoLocalPreview').innerHTML = '';
+            selectedReelVideoFile = null;
+            if (selectedReelObjectUrl) {
+                URL.revokeObjectURL(selectedReelObjectUrl);
+                selectedReelObjectUrl = null;
+            }
+            alert('Video cleared. Please select a new file or enter a URL.');
+        }
+
+        // Auto-fill product details when product is selected
+        function onReelProductChange() {
+            const productId = parseInt(document.getElementById('reelProductId').value);
+            const product = products.find(p => p.id === productId);
+            const wrap = document.getElementById('reelProductImgPreviewWrap');
+
+            if (product) {
+                document.getElementById('reelProductImgPreview').src = product.img || '';
+                document.getElementById('reelProductNamePreview').textContent = product.name;
+                document.getElementById('reelProductPricePreview').textContent = product.price + ' DH';
+                wrap.style.display = 'block';
+            } else {
+                wrap.style.display = 'none';
+            }
+        }
+
+        function editReel(id) {
+            const reel = reels.find(r => r.id === id);
+            if (!reel) return;
+
+            document.getElementById('reelModalTitle').textContent = 'Edit Reel';
+            document.getElementById('editingReelId').value = reel.id;
+            document.getElementById('reelHandle').value = reel.handle || '';
+            document.getElementById('reelProductId').value = reel.product_id;
+            document.getElementById('reelVideoLocalPreview').innerHTML = '';
+
+            // Show existing video as URL mode
+            switchVideoTab('url');
+            document.getElementById('reelSrcUrl').value = reel.src;
+            document.getElementById('reelSrcFinal').value = reel.src;
+
+            // Fill product preview
+            onReelProductChange();
+            populateReelProductDropdown();
+
+            document.getElementById('reelModal').style.display = 'block';
+        }
+
+        async function saveReel(event) {
+            event.preventDefault();
+            const saveBtn = document.getElementById('reelSaveBtn');
+            const originalText = saveBtn.innerHTML;
+
+            try {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+                let src = document.getElementById('reelSrcFinal').value.trim();
+
+                // If local file mode is used, upload file to Supabase Storage and use public URL.
+                if (!src && selectedReelVideoFile) {
+                    saveBtn.innerHTML = '<i class="fa-solid fa-upload fa-spin"></i> Uploading video...';
+                    const ext = (selectedReelVideoFile.name.split('.').pop() || 'mp4').toLowerCase();
+                    const fileName = `reels/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+
+                    // Try common bucket names. First successful upload wins.
+                    const candidateBuckets = ['reels-videos', 'reels', 'product-images'];
+                    let uploaded = false;
+                    let uploadErr = null;
+
+                    for (const bucket of candidateBuckets) {
+                        const { error } = await supabaseClient.storage
+                            .from(bucket)
+                            .upload(fileName, selectedReelVideoFile, { cacheControl: '3600', upsert: false, contentType: selectedReelVideoFile.type });
+
+                        if (!error) {
+                            const { data } = supabaseClient.storage.from(bucket).getPublicUrl(fileName);
+                            src = data?.publicUrl || '';
+                            uploaded = Boolean(src);
+                            if (uploaded) break;
+                        } else {
+                            uploadErr = error;
+                        }
+                    }
+
+                    if (!uploaded) {
+                        throw new Error(`Video upload failed. ${uploadErr ? uploadErr.message : 'No suitable storage bucket found.'}`);
+                    }
+                }
+
+                if (!src) {
+                    alert('❌ Please select a video file or provide a URL.');
+                    return;
+                }
+
+                const productId = parseInt(document.getElementById('reelProductId').value);
+                const product = products.find(p => p.id === productId);
+
+                const reelData = {
+                    src: src,
+                    poster: product ? (product.img || '') : '', // Auto-use product image as poster
+                    handle: document.getElementById('reelHandle').value,
+                    product_id: productId
+                };
+
+                const editingId = document.getElementById('editingReelId').value;
+
+                if (editingId) {
+                    const { error } = await supabaseClient.from('reels').update(reelData).eq('id', editingId);
+                    if (error) throw error;
+                    alert('✅ Reel updated!');
+                } else {
+                    const { error } = await supabaseClient.from('reels').insert([reelData]);
+                    if (error) throw error;
+                    alert('✅ Reel added!');
+                }
+
+                closeReelModal();
+                await loadReels();
+
+                // Cleanup selected local blob reference after successful save
+                selectedReelVideoFile = null;
+                if (selectedReelObjectUrl) {
+                    URL.revokeObjectURL(selectedReelObjectUrl);
+                    selectedReelObjectUrl = null;
+                }
+            } catch (error) {
+                console.error('Error saving reel:', error);
+                alert('❌ Error: ' + error.message);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }
+        }
+
+        async function deleteReel(id) {
+            if (confirm('Are you sure you want to delete this reel?')) {
+                try {
+                    const { error } = await supabaseClient.from('reels').delete().eq('id', id);
+                    if (error) throw error;
+                    await loadReels();
+                    alert('✅ Reel deleted!');
+                } catch (error) {
+                    alert('❌ Error: ' + error.message);
+                }
+            }
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', function() {
+            console.log('🚀 Admin panel loading...');
+            loadProducts();
+            renderCategories();
+            if (location.hash === '#reels') {
+                switchTab('reels');
+            }
+        });
+    </script>
+    <script src="js/header-component.js?v=4.1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

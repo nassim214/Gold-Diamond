@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Gold Diamond - Your premier destination for luxury beauty and cosmetics. Discover premium hair care, skincare, and beauty products at unbeatable prices. Shop now for exclusive deals!">
+    <meta name="keywords"
+        content="beauty products, cosmetics, hair care, skincare, Gold Diamond, premium beauty, luxury cosmetics">
+    <meta name="author" content="Gold Diamond">
+    <link rel="canonical" href="https://yourwebsite.com/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/">
+    <meta property="og:title" content="Gold Diamond - Premium Beauty & Cosmetics">
+    <meta property="og:description"
+        content="Discover luxury beauty and cosmetics at Gold Diamond. Premium hair care, skincare, and beauty products with exclusive deals.">
+    <meta property="og:image"
+        content="https://yourwebsite.com/Ecommerce Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r (1).webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourwebsite.com/">
+    <meta property="twitter:title" content="Gold Diamond - Premium Beauty & Cosmetics">
+    <meta property="twitter:description"
+        content="Discover luxury beauty and cosmetics at Gold Diamond. Premium hair care, skincare, and beauty products with exclusive deals.">
+    <meta property="twitter:image"
+        content="https://yourwebsite.com/Ecommerce Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r (1).webp">
+
+    <link rel="icon" href="Ecommerce Website/img/icon.webp">
+    <title>Gold Diamond - Premium Beauty & Cosmetics | Luxury Hair Care & Skincare</title>
+
+    <!-- Resource Hints for Performance -->
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Stylesheets -->
+
+    <link rel="stylesheet" href="css/style.css?v1.0">
+    <link rel="stylesheet" href="css/homepage.css?v1.0">
+    <link rel="stylesheet" href="css/home-cards.css?v1.0">
+    <link rel="stylesheet" href="css/desktop-optimization.css?v1.0">
+
+    <!-- Scripts - Deferred for Performance -->
+    <script src="js/optimization.js?v1.0" defer></script>
+    <script src="js/security-config.js?v1.0" defer></script>
+    <script src="js/security-engine.js?v1.0" defer></script>
+    <script src="js/cart-manager.js?v1.0" defer></script>
+    <script src="js/form-handler.js?v1.0" defer></script>
+
+    <style>
+        /* Search Dropdown Styles */
+        header .search_box {
+            position: relative !important;
+            z-index: 100 !important;
+        }
+
+        #search_suggestions {
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            background: white !important;
+            border: 2px solid #d4a574 !important;
+            border-top: none !important;
+            border-radius: 0 0 12px 12px !important;
+            max-height: 450px !important;
+            overflow-y: auto !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+            z-index: 999999 !important;
+            display: none !important;
+        }
+
+        #search_suggestions[style*="display: block"],
+        #search_suggestions.active {
+            display: block !important;
+        }
+
+        .suggestion_item {
+            display: flex !important;
+            align-items: center !important;
+            gap: 15px !important;
+            padding: 12px 16px !important;
+            cursor: pointer !important;
+            border-bottom: 1px solid #f0f0f0 !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .suggestion_item:hover {
+            background: #f8f9fa !important;
+        }
+    </style>
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Gold Diamond",
+        "description": "Premium Beauty & Cosmetics Store",
+        "url": "https://yourwebsite.com",
+        "logo": "https://yourwebsite.com/Ecommerce Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r (1).webp",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "availableLanguage": ["English", "Arabic"]
+        },
+        "sameAs": [
+            "https://facebook.com/yourpage",
+            "https://instagram.com/yourpage"
+        ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Gold Diamond",
+        "url": "https://yourwebsite.com",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://yourwebsite.com/products.html?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="css/style.css?v1.0" as="style">
+    <link rel="preload" href="css/homepage.css?v1.0" as="style">
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        as="style">
+
+    <link rel="preload" as="image"
+        href="Ecommerce Website/img/product/SnapInsta.to_315862418_1139128026977841_8883952848492144025_n.webp"
+        fetchpriority="high">
+</head>
+
+<body>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart">
+        <div class="top_cart">
+            <h3>cart items: <span class="count_items_cart">0</span></h3>
+            <span onclick="open_close_cart()" class="close_cart"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div class="items_in_cart" id="cart_items"></div>
+
+        <div class="bottom_cart">
+            <div class="total">
+                <p>subtotal</p>
+                <p class="price_cart_total">$0</p>
+            </div>
+            <div class="button_cart">
+                <a href="checkout.html" class="button_cart btn">checkout</a>
+                <span onclick="open_close_cart()" class="btn_cart trans_bg btn">shop more</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITES SIDEBAR -->
+    <div class="favorites">
+        <div class="top_favorites">
+            <h3>favorite items: <span class="count_favorites_sidebar">0</span></h3>
+            <span onclick="open_close_favorites()" class="close_favorites"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="items_in_favorites" id="favorites_items"></div>
+        <div class="bottom_favorites">
+            <div class="button_favorites">
+                <a href="products.html" class="btn_favorites btn">view all favorites</a>
+                <span class="btn_favorites trans_bg btn"><a href="products.html">continue shopping</a></span>
+            </div>
+        </div>
+    </div> <!-- HEADER -->
+    <header>
+        <div class="top_header">
+            <div class="container">
+                <a href="index.html" class="logo"><img fetchpriority="high"
+                        src="Ecommerce Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r (1).webp"
+                        alt="Gold Diamond Logo" width="300" height="300"></a>
+                <form class="search_box">
+                    <div class="select_box">
+                        <select id="category" name="category">
+                            <option value="All category">All category</option>
+                        </select>
+                    </div>
+                    <input type="text" name="search" id="search_products" placeholder="search for product" required>
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <div class="header_icons">
+                    <div class="icon search-toggle" onclick="toggleMobileSearch()" style="display: none;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <div onclick="open_close_favorites()" class="icon">
+                        <a href="javascript:void(0);">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="count count_favourite">0</span>
+                        </a>
+                    </div>
+                    <div onclick="open_close_cart()" class="icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="count count_items_header">0</span>
+                    </div>
+                    <div class="icon user_icon_scroll">
+                        <a href="javascript:void(0)" onclick="toggleUserMenu(event)"><i
+                                class="fa-regular fa-user"></i></a>
+                        <div class="user_dropdown" id="userDropdown">
+                            <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Sign in</a>
+                            <a href="register.html"><i class="fa-solid fa-user-plus"></i> Sign up</a>
+                            <a href="javascript:void(0)" onclick="handleSignOut(event)"><i
+                                    class="fa-solid fa-right-from-bracket"></i> Sign out</a>
+                            <a href="track-order.html"><i class="fa-solid fa-clock-rotate-left"></i> Order history</a>
+                        </div>
+                    </div>
+                    <span onclick="open_Menu()" class="open_Menu" style="display: none;"><i
+                            class="fa-solid fa-bars"></i></span>
+                </div>
+            </div>
+            <!-- Categories Swiper in Top Header -->
+            <div class="categories_swiper_wrapper">
+                <div class="swiper categories_swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Top 10 Offers'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-fire"></i>
+                                <span>Top Offers</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Barber Tools'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-scissors"></i>
+                                <span>Barber</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Beauty Accessories'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-gem"></i>
+                                <span>Beauty</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Hair Care'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-spa"></i>
+                                <span>Hair Care</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Skin Care'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-leaf"></i>
+                                <span>Skin Care</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Nettoyants'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-soap"></i>
+                                <span>Nettoyants</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Makeup'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-palette"></i>
+                                <span>Makeup</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Shaving & Grooming'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-razor"></i>
+                                <span>Grooming</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Nails'); return false;" class="category_swiper_item">
+                                <i class="fa-solid fa-hand-sparkles"></i>
+                                <span>Nails</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Body Care'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                <span>Body Care</span>
+                            </a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="#" onclick="filterByCategory('Organic & Natural'); return false;"
+                                class="category_swiper_item">
+                                <i class="fa-solid fa-seedling"></i>
+                                <span>Organic</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom_header">
+            <div class="container">
+                <nav class="nav">
+                    <ul class="nav_links">
+                        <span onclick="open_Menu()" class="close_menu"><i class="fa-solid fa-circle-xmark"></i></span>
+                        <li class="active"><a href="index.html">HOME</a></li>
+                        <li><a href="products.html">products</a></li>
+                        <li><a href="contact.html">contact us</a></li>
+                        <li><a href="About Us.html">about us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content-wrapper">
+                    <div class="hero-text">
+                        <span class="hero-badge">New Collection 2025</span>
+                        <h1 class="hero-title">Discover Your Natural Beauty</h1>
+                        <p class="hero-subtitle">Premium beauty products crafted with nature's finest ingredients.
+                            Experience luxury skincare and cosmetics that enhance your natural radiance.</p>
+                        <div class="hero-buttons">
+                            <a href="products.html" class="btn-hero-primary">Shop Collection</a>
+                            <a href="products.html" class="btn-hero-secondary">Explore Products</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-image-wrapper">
+                            <img fetchpriority="high"
+                                src="Ecommerce Website/img/product/SnapInsta.to_315862418_1139128026977841_8883952848492144025_n.webp"
+                                alt="Premium Beauty Products" width="300" height="300">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS BANNER -->
+        <section class="featured-banner-section">
+            <div class="container">
+                <div class="featured-grid">
+                    <a href="product-details.html?id=10" class="featured-card">
+                        <div class="featured-image">
+                            <img src="Ecommerce Website/img/ChatGPT_Image_Sep_25__2025__09_58_34_PM-removebg-preview.webp"
+                                alt="Gold Diamond Açaí" width="300" height="300">
+                            <span class="featured-badge">UP TO 20% OFF</span>
+                        </div>
+                        <div class="featured-content">
+                            <h3>Gold Diamond Açaí</h3>
+                            <p>Premium Collection</p>
+                            <span class="featured-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a href="product-details.html?id=11" class="featured-card">
+                        <div class="featured-image">
+                            <img src="Ecommerce Website/img/ChatGPT_Image_Sep_25__2025__09_59_11_PM-removebg-preview.webp"
+                                alt="Gold Diamond Caviar" width="300" height="300">
+                            <span class="featured-badge">UP TO 20% OFF</span>
+                        </div>
+                        <div class="featured-content">
+                            <h3>Gold Diamond Caviar</h3>
+                            <p>Luxury Line</p>
+                            <span class="featured-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a href="product-details.html?id=2" class="featured-card">
+                        <div class="featured-image">
+                            <img src="Ecommerce Website/img/ChatGPT_Image_Sep_25__2025__09_59_43_PM-removebg-preview.webp"
+                                alt="Gold Diamond Fraise" width="300" height="300">
+                            <span class="featured-badge">UP TO 20% OFF</span>
+                        </div>
+                        <div class="featured-content">
+                            <h3>Gold Diamond Fraise</h3>
+                            <p>Best Seller</p>
+                            <span class="featured-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a href="product-details.html?id=12" class="featured-card">
+                        <div class="featured-image">
+                            <img src="Ecommerce Website/img/ChatGPT_Image_Sep_25__2025__10_00_43_PM-removebg-preview.webp"
+                                alt="Gold Diamond Blue & Black" width="300" height="300">
+                            <span class="featured-badge">UP TO 20% OFF</span>
+                        </div>
+                        <div class="featured-content">
+                            <h3>Gold Diamond Blue & Black</h3>
+                            <p>New Arrival</p>
+                            <span class="featured-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREMIUM BANNER GRID -->
+        <section class="premium-banner-section">
+            <div class="container">
+                <div class="banner-grid">
+                    <a href="product-details.html?id=4" class="banner-card banner-large">
+                        <div class="banner-image">
+                            <img src="Ecommerce Website/img/product/4.webp" alt="Gold Diamond Product" width="300"
+                                height="300" loading="lazy">
+                        </div>
+                        <div class="banner-overlay">
+                            <div class="banner-content">
+                                <span class="banner-tag">Featured</span>
+                                <h3>Premium Collection</h3>
+                                <p>Discover our best sellers</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="product-details.html?id=5" class="banner-card banner-medium">
+                        <div class="banner-image">
+                            <img src="Ecommerce Website/img/product/5.webp" alt="Gold Diamond Product" width="300"
+                                height="300" loading="lazy">
+                        </div>
+                        <div class="banner-overlay">
+                            <div class="banner-content">
+                                <span class="banner-tag">New</span>
+                                <h3>Latest Arrivals</h3>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="product-details.html?id=1" class="banner-card banner-medium">
+                        <div class="banner-image">
+                            <img src="Ecommerce Website/img/product/بروتين GOLD DIAMOND.webp" alt="Gold Diamond Protein"
+                                width="300" height="300" loading="lazy">
+                        </div>
+                        <div class="banner-overlay">
+                            <div class="banner-content">
+                                <span class="banner-tag">Best Seller</span>
+                                <h3>Top Products</h3>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOP DEALS SECTION -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-fire"></i> Hot Deals</h2>
+                    <p class="section-subtitle">Limited time offers on premium products</p>
+                </div>
+                <div class="slide_product mySwiper">
+                    <div class="products swiper-wrapper" id="swiper_items_sale"></div>
+                    <div class="swiper-button-next btn_swip"></div>
+                    <div class="swiper-button-prev btn_swip"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US SECTION -->
+        <section class="why-choose-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose Gold Diamond</h2>
+                    <p class="section-subtitle">Excellence in every detail</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h3>100% Authentic</h3>
+                        <p>All products are genuine and sourced directly from official distributors</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3>Fast Delivery</h3>
+                        <p>Free shipping across Morocco. Orders delivered within 2-5 business days</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Secure Payment</h3>
+                        <p>Multiple secure payment options including cash on delivery</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Our customer service team is always ready to assist you</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HAIR CARE SECTION -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-spa"></i> Hair Care</h2>
+                    <p class="section-subtitle">Nourish and strengthen your hair</p>
+                </div>
+                <div class="slide_product mySwiper">
+                    <div class="products swiper-wrapper" id="swiper_haircare"></div>
+                    <div class="swiper-button-next btn_swip"></div>
+                    <div class="swiper-button-prev btn_swip"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW ARRIVALS SECTION -->
+        <section class="new-arrivals-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-star"></i> New Arrivals</h2>
+                    <p class="section-subtitle">Discover the latest additions to our collection</p>
+                </div>
+                <div class="arrivals-grid">
+                    <div class="arrival-card">
+                        <div class="arrival-image">
+                            <img src="Ecommerce Website/img/product/1.webp" alt="New Product" width="300" height="300"
+                                loading="lazy">
+                        </div>
+                        <div class="arrival-content">
+                            <span class="arrival-badge">NEW</span>
+                            <h3>Premium Hair Treatment</h3>
+                            <p>Advanced formula for stronger, healthier hair</p>
+                            <a href="products.html" class="arrival-link">Explore <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="arrival-card">
+                        <div class="arrival-image">
+                            <img src="Ecommerce Website/img/product/2.webp" alt="New Product" width="300" height="300"
+                                loading="lazy">
+                        </div>
+                        <div class="arrival-content">
+                            <span class="arrival-badge">NEW</span>
+                            <h3>Luxury Skincare Set</h3>
+                            <p>Complete skincare routine in one elegant package</p>
+                            <a href="products.html" class="arrival-link">Explore <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="arrival-card">
+                        <div class="arrival-image">
+                            <img src="Ecommerce Website/img/product/3.webp" alt="New Product" width="300" height="300"
+                                loading="lazy">
+                        </div>
+                        <div class="arrival-content">
+                            <span class="arrival-badge">NEW</span>
+                            <h3>Professional Makeup Kit</h3>
+                            <p>Professional-grade cosmetics for flawless looks</p>
+                            <a href="products.html" class="arrival-link">Explore <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAKEUP SECTION -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-palette"></i> Makeup</h2>
+                    <p class="section-subtitle">Professional cosmetics for every look</p>
+                </div>
+                <div class="slide_product mySwiper">
+                    <div class="products swiper-wrapper" id="swiper_makeup"></div>
+                    <div class="swiper-button-next btn_swip"></div>
+                    <div class="swiper-button-prev btn_swip"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT OUR STORE SECTION -->
+        <section class="about-store-section">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-content">
+                        <span class="about-tag">Our Story</span>
+                        <h2>About Gold Diamond</h2>
+                        <p>Gold Diamond is Morocco's premier destination for premium beauty and cosmetics. We
+                            curate the
+                            finest selection of authentic, high-quality products from world-renowned brands.</p>
+                        <p>With over 5 years of excellence, we've built a reputation for authenticity, quality,
+                            and
+                            exceptional customer service. Every product in our collection is carefully selected
+                            to meet
+                            the highest standards.</p>
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">10K+</div>
+                                <div class="stat-label">Happy Customers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Premium Products</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Top Brands</div>
+                            </div>
+                        </div>
+                        <a href="About Us.html" class="btn-about">Learn More</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="Ecommerce Website/img/product/SnapInsta.to_315780346_864591791390204_4308158472644671336_n.webp"
+                            alt="Gold Diamond Store" width="300" height="300">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARBER TOOLS SECTION -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-scissors"></i> Barber Tools</h2>
+                    <p class="section-subtitle">Professional grooming essentials</p>
+                </div>
+                <div class="slide_product mySwiper">
+                    <div class="products swiper-wrapper" id="swiper_tools"></div>
+                    <div class="swiper-button-next btn_swip"></div>
+                    <div class="swiper-button-prev btn_swip"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-subtitle">Explore our curated collections</p>
+                </div>
+                <div class="categories-grid">
+                    <a href="products.html#Hair-Care" class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3>Hair Care</h3>
+                        <p>Nourish & strengthen</p>
+                        <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a href="products.html#Skin-Care" class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Skin Care</h3>
+                        <p>Natural & gentle</p>
+                        <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a href="products.html" class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Premium</h3>
+                        <p>Luxury collection</p>
+                        <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a href="products.html" class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Best Sellers</h3>
+                        <p>Customer favorites</p>
+                        <span class="category-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="big_row">
+                <img class="logo_footer" src="Ecommerce Website/img/Design sans titre (5).webp" alt="Gold Diamond Logo"
+                    width="300" height="300" loading="lazy">
+                <p>Your trusted source for premium beauty and cosmetics in Morocco. Authentic products, exceptional
+                    quality, delivered with care.</p>
+                <div class="icons_footer">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="row">
+                <h4>Find it Fast</h4>
+                <div class="links">
+                    <a href="#" onclick="filterByCategory('Hair Care'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Hair care</a>
+                    <a href="#" onclick="filterByCategory('Makeup'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Make up</a>
+                    <a href="#" onclick="filterByCategory('Skin Care'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Care skin</a>
+                    <a href="#" onclick="filterByCategory('Nails'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Nails</a>
+                </div>
+            </div>
+            <div class="row">
+                <h4>Quick Links</h4>
+                <div class="links">
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>your Account</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Returns & Exchange</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Shipping & Delivery</a>
+                    <a href="#"><i class="fa-solid fa-caret-right"></i>Purchase History</a>
+                </div>
+            </div>
+            <div class="row">
+                <h4>Customer Service</h4>
+                <div class="links">
+                    <a href="shipping.html"><i class="fa-solid fa-caret-right"></i>Shipping Info</a>
+                    <a href="returns.html"><i class="fa-solid fa-caret-right"></i>Returns</a>
+                    <a href="track-order.html"><i class="fa-solid fa-caret-right"></i>Track Order</a>
+                    <a href="faqs.html"><i class="fa-solid fa-caret-right"></i>FAQs</a>
+                </div>
+            </div>
+        </div>
+        <div class="bottom_footer">
+            <div class="container">
+                <p>&copy; <span>GOLD DIAMOND. All Rights Reserved</span></p>
+                <div class="payment_img">
+                    <img src="Ecommerce Website/img/payment_method.webp" alt="Payment Methods" width="300" height="300"
+                        loading="lazy">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js?v1.0" defer></script>
+    <script src="js/auth.js?v1.0" defer></script>
+
+    <!-- Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <iframe src="cart.html" style="display: none;"></iframe>
+    <script defer src="search_filter.js"></script>
+    <script defer src="js/swiper.js?v1.0"></script>
+    <script defer src="js/items_home.js?v1.0"></script>
+    <script defer src="js/category-filter.js?v1.0"></script>
+    <script defer src="js/favorites-manager.js?v1.0"></script>
+    <script defer src="js/main.js?v1.0"></script>
+
+    <!-- ScrollReveal Animation Library -->
+    <script defer src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script defer src="js/scrollreveal-init.js?v1.0"></script>
+
+    <!-- Admin Floating Action Button -->
+    <script defer src="js/admin-fab.js?v1.0"></script>
+
+</body>
+
+</html>

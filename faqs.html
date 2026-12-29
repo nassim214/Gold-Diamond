@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find answers to common questions about moncefpro's luxury beauty products, shipping, returns, and authenticity. We are here to help you.">
+    <meta name="keywords" content="moncefpro faqs, beauty products help, shipping info, returns policy morocco">
+    <link rel="icon" href="Ecommerce Website/img/icon.webp">
+    <title>FAQs - moncefpro | Premium Beauty & Support</title>
+
+    <link rel="stylesheet" href="css/style.css?v=50.0">
+    <link rel="stylesheet" href="css/style_aboutus.css?v=7.0">
+    <link rel="stylesheet" href="css/responsiveness-global.css?v=4.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script defer src="js/security-config.js"></script>
+    <script defer src="js/security-engine.js"></script>
+    <script defer src="js/cart-manager.js"></script>
+    <script defer src="js/form-handler.js"></script>
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "moncefpro",
+        "description": "Premium Beauty & Cosmetics Store",
+        "url": "https://moncefpro.ma",
+        "logo": "https://moncefpro.ma/Ecommerce%20Website/img/Gemini_Generated_Image_xz6rf9xz6rf9xz6r%20(1).png",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "availableLanguage": ["English", "Arabic"]
+        },
+        "sameAs": [
+            "https://web.facebook.com/profile.php?id=100076101701065&locale=fr_FR",
+            "https://www.instagram.com/moncef_brasil_pro/"
+        ]
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "moncefpro",
+        "url": "https://moncefpro.ma",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://moncefpro.ma/products.html?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+
+    <link rel="stylesheet" href="css/mobile-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/header-clean.css?v=5.4">
+</head>
+
+<body>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart">
+        <div class="top_cart">
+            <h3>cart items: <span class="count_items_cart">0</span></h3>
+            <span onclick="open_close_cart()" class="close_cart"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="items_in_cart" id="cart_items"></div>
+        <div class="bottom_cart">
+            <div class="total">
+                <p>subtotal</p>
+                <p class="price_cart_total">0 DH</p>
+            </div>
+            <div class="button_cart">
+                <a href="checkout.html" class="button_cart btn">checkout</a>
+                <span class="btn_cart trans_bg btn"><a href="products.html">shop more</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITES SIDEBAR -->
+    <div class="favorites">
+        <div class="top_favorites">
+            <h3>favorite items: <span class="count_favorites_sidebar">0</span></h3>
+            <span onclick="open_close_favorites()" class="close_favorites"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div class="items_in_favorites" id="favorites_items">
+            <!-- Favorites items will be displayed here -->
+        </div>
+
+        <div class="bottom_favorites">
+            <div class="button_favorites">
+                <a href="products.html" class="btn_favorites btn">view all favorites</a>
+                <span class="btn_favorites trans_bg btn"><a href="products.html">continue shopping</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="global-header"></div>
+
+    <!-- HERO SECTION -->
+    <div class="about_hero">
+        <div class="container">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about our products and services.</p>
+        </div>
+    </div>
+
+    <!-- CONTENT SECTION -->
+    <section class="our_story">
+        <div class="container">
+            <div class="story_content">
+                <h2>FAQs</h2>
+                <div style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 10px; color: #d4a574;">How long does delivery take?</h3>
+                    <p style="margin-bottom: 20px;">Delivery typically takes 2-5 business days depending on your
+                        location.</p>
+
+                    <h3 style="margin-bottom: 10px; color: #d4a574;">Are your products authentic?</h3>
+                    <p style="margin-bottom: 20px;">Yes, we guarantee that all our products are 100% authentic and
+                        sourced directly from official distributors.</p>
+
+                    <h3 style="margin-bottom: 10px; color: #d4a574;">Do you offer cash on delivery?</h3>
+                    <p style="margin-bottom: 20px;">Yes, we offer Cash on Delivery (COD) as a payment option for all
+                        orders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="big_row">
+                <img class="logo_footer" src="Ecommerce Website/logo.png" alt="moncefpro Logo" loading="lazy" decoding="async">
+                <p>Your trusted source for professional beauty and barber supplies in Morocco.</p>
+                <div class="icons_footer">
+                    <a href="https://web.facebook.com/profile.php?id=100076101701065&amp;locale=fr_FR" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/moncef_brasil_pro/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/212645520062" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Find it Fast</h4>
+                <div class="links">
+                    <a href="#" onclick="filterByCategory('Hair Care'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Hair care</a>
+                    <a href="#" onclick="filterByCategory('Makeup'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Make up</a>
+                    <a href="#" onclick="filterByCategory('Skin Care'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Care skin</a>
+                    <a href="#" onclick="filterByCategory('Nails'); return false;"><i
+                            class="fa-solid fa-caret-right"></i>Nails</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Quick Links</h4>
+                <div class="links">
+                    <a href="index.html"><i class="fa-solid fa-caret-right"></i>Home</a>
+                    <a href="products.html"><i class="fa-solid fa-caret-right"></i>Products</a>
+                    <a href="contact.html"><i class="fa-solid fa-caret-right"></i>Contact</a>
+                    <a href="About Us.html"><i class="fa-solid fa-caret-right"></i>About Us</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <h4>Customer Service</h4>
+                <div class="links">
+                    <a href="shipping.html"><i class="fa-solid fa-caret-right"></i>Shipping Info</a>
+                    <a href="returns.html"><i class="fa-solid fa-caret-right"></i>Returns</a>
+                    <a href="track-order.html"><i class="fa-solid fa-caret-right"></i>Track Order</a>
+                    <a href="faqs.html"><i class="fa-solid fa-caret-right"></i>FAQs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom_footer">
+            <div class="container">
+                <p>&copy; <span>MONCEFPRO. All Rights Reserved</span></p>
+                <div class="payment_img">
+                    <img src="Ecommerce Website/img/payment_method.webp" alt="Secure payment methods available at moncefpro" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script defer src="js/optimization.js"></script>
+    <script defer src="js/favorites-manager.js"></script>
+    <script defer src="js/main.js"></script>
+
+
+    <!-- ScrollReveal Animation Library -->
+    <script defer src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script defer src="js/scrollreveal-init.js"></script>
+
+
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js?v=7.0" defer></script>
+    <script src="js/auth.js?v=7.0" defer></script>
+    <script defer src="js/mobile-menu.js?v=1.1"></script>
+
+    <!-- Unified Mobile Menu structure appended at end of document -->
+    <div id="mobile-offcanvas-backdrop"></div>
+    <nav id="mobile-offcanvas-menu">
+        <div class="offcanvas-header">
+            <button id="mobile-offcanvas-close" aria-label="Close Mobile Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img src="Ecommerce Website/logo.png" alt="moncefpro" class="offcanvas-logo" loading="lazy" decoding="async">
+            <span class="offcanvas-title">MONCEFPRO</span>
+        </div>
+        
+        <ul class="offcanvas-nav-list">
+            <li class="active"><a href="index.html">Home</a></li>
+            <li class="has_dropdown">
+                <a href="products.html">Products <i class="fa-solid fa-chevron-down dropdown_icon"></i></a>
+                <div class="offcanvas-dropdown-menu">
+                    <a href="products.html?category=Hair%20Care"><i class="fas fa-pump-soap"></i> Hair Care</a>
+                    <a href="products.html?category=Skin%20Care"><i class="fas fa-spa"></i> Skin Care</a>
+                    <a href="products.html?category=Makeup"><i class="fas fa-brush"></i> Makeup</a>
+                    <a href="products.html?category=Barber%20%26%20Grooming"><i class="fas fa-cut"></i> Barber & Grooming</a>
+                    <a href="products.html?category=Body%20Care"><i class="fas fa-seedling"></i> Body Care</a>
+                    <a href="products.html?category=Accessories"><i class="fas fa-gem"></i> Accessories</a>
+                </div>
+            </li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+    <script defer src="js/admin-fab.js?v=7.1"></script>
+    <script defer src="js/header-component.js?v=4.2"></script>
+</body>
+
+</html>
